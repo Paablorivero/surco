@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Surco · Estudio musical</title><link rel="stylesheet" href="style.css">
+<body class="landing">
+<header><a href="#inicio" aria-label="Surco, inicio"><div class="brand"><svg width="48" height="38" viewBox="0 0 48 38" fill="none" stroke="#ff5027" stroke-width="3.5"><g transform="skewX(-19) translate(7 0)"><ellipse cx="13" cy="19" rx="10" ry="16"/><ellipse cx="21" cy="19" rx="10" ry="16"/><ellipse cx="29" cy="19" rx="10" ry="16"/></g></svg>surco</div></a>
+<div class="right"><button class="theme"></button><a class="open" href="#estudio">Abrir estudio <i data-lucide="arrow-up-right"></i></a></div></header>
+<div id="cover">
+<div class="art"><div class="disc"></div><div class="shot"></div></div>
+<div class="copy"><small><b></b> ESTUDIO MUSICAL ONLINE</small>
+<h1>Tu música,<br>a tu <em>manera.</em></h1>
+<p>Separa voces e instrumentos, mezcla canciones y crea bases desde el navegador. Escucha cada cambio y descarga tu mezcla en MP3 o WAV.</p>
+<a class="go" href="#estudio">Comenzar <i data-lucide="arrow-right"></i></a></div>
+</div>
+<div id="workspace">
+<div id="mobilebar"><button id="menu"><i data-lucide="menu"></i></button><a href="#inicio"><div class="brand"><svg width="48" height="38" viewBox="0 0 48 38" fill="none" stroke="#ff5027" stroke-width="3.5"><g transform="skewX(-19) translate(7 0)"><ellipse cx="13" cy="19" rx="10" ry="16"/><ellipse cx="21" cy="19" rx="10" ry="16"/><ellipse cx="29" cy="19" rx="10" ry="16"/></g></svg>surco</div></a><div class="categories"><button id="mixTab" aria-label="Mezcla"><i data-lucide="sliders-vertical"></i><span>Mezcla</span></button><button id="createTab" aria-label="Creación"><i data-lucide="piano"></i><span>Creación</span></button></div><div class="spacer"></div><button id="refShortcut" aria-label="Referencias"><i data-lucide="library"></i><span>Referencias</span></button><button class="theme"></button><button id="send"><i data-lucide="plus"></i></button></div>
+<div id="shade"></div>
+<aside><div class="railhead"><a href="#inicio"><div class="brand"><svg width="48" height="38" viewBox="0 0 48 38" fill="none" stroke="#ff5027" stroke-width="3.5"><g transform="skewX(-19) translate(7 0)"><ellipse cx="13" cy="19" rx="10" ry="16"/><ellipse cx="21" cy="19" rx="10" ry="16"/><ellipse cx="29" cy="19" rx="10" ry="16"/></g></svg>surco</div></a><button id="fold"><i data-lucide="panel-left"></i></button></div>
+<nav aria-label="Estudio">
+<small>ESTUDIO</small>
+<button id="mix"><i data-lucide="sliders-vertical"></i>Mezcla</button><button id="create"><i data-lucide="piano"></i>Creación</button>
+<small>BIBLIOTECA</small>
+<button id="import"><i data-lucide="folder-plus"></i>Importar</button><button id="links"><i data-lucide="link-2"></i>Referencias <span id="total"></span></button>
+<small>HERRAMIENTAS</small>
+<button id="vocals"><i data-lucide="mic-2"></i>Añadir voz</button><button id="analysis"><i data-lucide="activity"></i>Analizar mezcla</button><button id="export"><i data-lucide="download"></i>Exportar</button>
+<div class="spacer"></div>
+<button id="help"><i data-lucide="circle-help"></i>Guía rápida</button><button class="theme"></button>
+</nav></aside>
+
+<section id="catalogue">
+
+
+<div class="libraryHeading"><h1 id="collection"></h1>
+<div class="projectActions"><button id="newSession" aria-label="Nueva sesión"><i data-lucide="plus"></i><span>Nueva sesión</span></button><button id="demo" aria-label="Probar demo"><i data-lucide="play"></i><span>Probar demo</span></button></div>
+</div>
+<div class="folderBar"><div id="views"><button data-view="all">Todas</button><button data-view="genre">Género</button><button data-view="bpm">BPM</button><button data-view="folder">Personalizado</button></div><button id="makeFolder"><i data-lucide="folder-plus"></i>Nueva carpeta</button></div>
+<div id="folders"></div>
+<div id="scope"><span></span><button id="unfilter">Ver todas <i data-lucide="x"></i></button></div>
+<div id="sessions"></div><p id="catalogNote"></p></section>
+<main><section class="topline">
+<button id="hamburger" aria-label="Menú"><i data-lucide="menu"></i><span>Menú</span></button><a href="#inicio"><div class="brand"><svg width="48" height="38" viewBox="0 0 48 38" fill="none" stroke="#ff5027" stroke-width="3.5"><g transform="skewX(-19) translate(7 0)"><ellipse cx="13" cy="19" rx="10" ry="16"/><ellipse cx="21" cy="19" rx="10" ry="16"/><ellipse cx="29" cy="19" rx="10" ry="16"/></g></svg>surco</div></a>
+<button id="modeName"></button>
+<h1><span id="title" contenteditable="plaintext-only" spellcheck="false">Sesión</span><button id="edit" aria-label="Renombrar"><i data-lucide="pencil"></i></button></h1>
+<div class="right"><button id="organize" aria-label="Organizar sesión" title="Organizar sesión"><i data-lucide="folder-cog"></i></button><button id="clear" aria-label="Nueva sesión"><i data-lucide="plus"></i><span>Nueva sesión</span></button><button id="add" aria-label="Importar"><i data-lucide="folder-input"></i><span>Importar</span></button><button id="store" aria-label="Guardar"><i data-lucide="save"></i><span>Guardar</span></button></div></section>
+<div id="job" hidden><span id="progressText" role="status"></span><progress id="meter" max="1"></progress><button id="cancelJob">Cancelar</button></div>
+<input type="file" id="files" multiple accept="audio/*" hidden>
+<section id="studio">
+<div class="bar"><button id="home" aria-label="Inicio"><i data-lucide="skip-back"></i></button><button id="play" aria-label="Reproducir o pausar"></button><button id="loop" aria-label="Repetir"><i data-lucide="repeat-2"></i></button><output id="time"></output><div class="spacer"></div><button id="tips" aria-label="Analizar mezcla"><i data-lucide="activity"></i><span>Analizar</span></button><button id="split" aria-label="Separar en pistas"><i data-lucide="split"></i><span>Separar en pistas</span></button><button id="bounce" aria-label="Exportar"><i data-lucide="download"></i><span>Exportar</span></button><div class="master"><i data-lucide="volume-2"></i><input id="master" aria-label="Volumen general" type="range" value="85"></div></div>
+<div id="tracks"></div><div id="empty"><button id="drop">＋ Importar audio</button><span>Arrastra aquí una canción o crea una base con el asistente.</span></div><div class="foot"><span id="status" role="status"></span><button id="assistantToggle" aria-label="Asistente IA"><i data-lucide="audio-lines"></i><span>Asistente IA</span></button><button id="voice"><i data-lucide="mic-2"></i>Añadir voz</button></div></section>
+<section class="assistant"><div class="aiTitle"><small>SURCO / IA</small><button id="closeAI" aria-label="Cerrar"><i data-lucide="x"></i><span>Cerrar</span></button></div><div class="prompthead"><strong><i data-lucide="audio-lines"></i><span id="label"></span></strong><select id="engine" aria-label="Motor"></select></div>
+<div id="conversation"></div><div class="entry"><textarea rows="2" id="prompt"></textarea><button class="dark" id="apply"></button></div><div id="chips"></div></section>
+</main></div><dialog id="modal"><form method="dialog"><button aria-label="Cerrar"><i data-lucide="x"></i></button></form><h2 id="subject"></h2><div id="body"></div></dialog>
+<script src="lib/lucide.min.js"></script><script src="lib/lamejs.iife.js"></script><script src="lib/controls.js"></script><script src="app.js"></script><script src="lib/library.js"></script><script src="lib/references.js"></script><script src="lib/workbench.js"></script></body></html>
+
+
+
+

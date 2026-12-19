@@ -1,0 +1,6 @@
+model.onnx
+lib/yt-dlp.exe
+node_modules/
+.env*
+*.wav
+*.mp3
