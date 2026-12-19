@@ -4,3 +4,4 @@ node_modules/
 .env*
 *.wav
 *.mp3
+dist/
