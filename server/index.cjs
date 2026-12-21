@@ -7,6 +7,8 @@ const contentTypes = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".mjs": "text/javascript",
+  ".ico": "image/x-icon",
+  ".svg": "image/svg+xml",
   ".png": "image/png",
   ".webmanifest":"application/manifest+json",
   ".woff2": "font/woff2",
