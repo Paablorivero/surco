@@ -1,50 +1,94 @@
-# Surco
+![Surco · Estudio musical web](docs/assets/banner.png)
 
-Estudio de producción musical para mezclar canciones, separar pistas con Demucs, crear bases y exportar audio WAV o MP3.
+<p align="center">
+  <a href="https://surco-estudio-musical-7k4m.magneticduck16.chatgpt.site"><strong>Abrir el estudio privado</strong></a>
+  &nbsp; · &nbsp; <a href="#arranque-local">Arranque local</a>
+  &nbsp; · &nbsp; <a href="docs/guia.md">Guía de uso</a>
+  &nbsp; · &nbsp; <a href="docs/arquitectura.md">Arquitectura</a>
+</p>
 
-[Estudio web privado](https://surco-estudio-musical-7k4m.magneticduck16.chatgpt.site) · [Guía de uso](docs/guia.md) · [Arquitectura](docs/arquitectura.md)
+**Surco** es un estudio de producción musical en español que funciona en el navegador. Puedes partir de una canción, separar la voz del acompañamiento, combinarla con otra base y exportar el resultado. También puedes crear una instrumental desde cero con el secuenciador.
 
-![Editor multipista de Surco](web/assets/images/studio.png)
+![Sesión Medianoche en Surco con tres pistas de ritmo, teclas y bajo y el asistente de creación abierto](docs/assets/estudio.png)
 
-## Arranque rápido
+*Sesión «Medianoche». La indicación «House a 124 BPM» genera ocho compases con pistas independientes de ritmo, teclas y bajo.*
 
-Con Node.js 22 o superior, ejecuta desde la raíz del repositorio:
+## Tu primera sesión
+
+Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar demo**. Reproduce la base, silencia el bajo y vuelve a activarlo. Mueve el control de volumen de las teclas para escuchar cómo cambia el equilibrio.
+
+| En el modo… | Prueba esto | Resultado |
+| --- | --- | --- |
+| **Mezcla** | Importa una canción y pulsa **Separar en pistas**. | Demucs genera voces, bajo, batería y otros instrumentos. La pista original queda silenciada para que puedas comparar. |
+| **Mezcla** | Abre **Asistente IA**, selecciona **Reglas locales** y escribe «Una tras otra». | Las pistas se colocan en secuencia según su duración. |
+| **Creación** | Abre **Nueva sesión** y escribe «Lo-fi a 80 BPM» en el **Secuenciador**. | Obtienes una base de ocho compases que puedes editar por pistas. |
+| **Creación** | Pulsa **Añadir voz** y abre los tres puntos de la pista. | Puedes ajustar el inicio, estimar el tono a partir de otra pista y cambiarlo en semitonos. |
+
+**Guardar** conserva el proyecto editable en el navegador. **Exportar** genera un archivo estéreo a 44,1 kHz en WAV de 16 bits o MP3 de 192 kbps.
+
+> [!IMPORTANT]
+> Las sesiones y referencias se almacenan por navegador, dispositivo y dirección web. La web privada y el servidor local tienen bibliotecas independientes. Al borrar los datos del sitio se eliminan los proyectos guardados en ese navegador.
+
+## Arranque local
+
+Necesitas Git, [Node.js 22 o superior](https://nodejs.org/) y acceso a este repositorio privado. El cliente incluye sus bibliotecas y el servidor usa los módulos estándar de Node.js.
 
 ```sh
+git clone https://github.com/Paablorivero/surco.git
+cd surco
 npm start
 ```
 
-Abre [Surco en tu ordenador](http://127.0.0.1:4267) y pulsa **Comenzar → Probar demo**. En Windows también puedes usar `Abrir.cmd`. El cliente incluye sus dependencias y el servidor usa la biblioteca estándar de Node.js.
+Abre [Surco en el ordenador](http://127.0.0.1:4267) y mantén la terminal abierta mientras trabajas. En Windows también puedes hacer doble clic en [Abrir.cmd](Abrir.cmd).
 
-| Comando | Resultado |
+| Comando | Uso |
 | --- | --- |
-| `npm start` | Servidor local para el ordenador en el puerto 4267 |
-| `npm run start:lan` | Acceso móvil en la misma red privada, puerto 4268 |
-| `npm run build` | Sitio estático en `dist/`, listo para servir por HTTPS |
+| `npm start` | Abre el servidor local en el puerto `4267` con los conectores de escritorio habilitados. |
+| `npm run start:lan` | Sirve la app en el puerto `4268`. Conecta el móvil a la misma red wifi privada y abre la dirección que aparece en la terminal. En Windows puedes usar [Movil.cmd](Movil.cmd). |
+| `npm run build` | Genera el sitio estático en `dist/`. Publica el contenido de esa carpeta en un servidor HTTPS. |
 
-## Dónde está cada cosa
+## Funciones y requisitos
 
-| Carpeta | Contenido |
+La mezcla, el secuenciador y la exportación se ejecutan en el navegador. Los motores opcionales amplían las instrucciones que puede interpretar el asistente.
+
+| Componente | Dónde funciona | Configuración |
+| --- | --- | --- |
+| **Demucs** | Web y escritorio | La primera separación descarga [HTDemucs ONNX](https://huggingface.co/timcsy/demucs-web-onnx), unos 181 MB. Para usarlo sin conexión desde el servidor local, guarda el modelo en `models/model.onnx`. |
+| **Referencias** | Web y escritorio | Guarda enlaces de YouTube, Spotify y SoundCloud. Organízalos con carpetas, favoritos y notas. YouTube proporciona el título, el canal y la miniatura cuando están disponibles. |
+| **Descarga de YouTube** | Windows con `npm start` | Coloca [yt-dlp.exe](https://github.com/yt-dlp/yt-dlp/releases) en `tools/yt-dlp.exe`. Usa vídeos propios o autorizados para descarga. |
+| **Ollama** · experimental | Escritorio con `npm start` | Ejecuta `ollama pull qwen2.5:3b` y activa el servicio en el puerto `11434` para interpretar instrucciones de mezcla. |
+| **ACE-Step 1.5** · experimental | Escritorio con `npm start` | Activa la [API local de ACE-Step](https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/API.md) en el puerto `8001` para generar instrumentales de 30 segundos. |
+
+Crea las carpetas `models/` y `tools/` cuando instales los componentes correspondientes. La [guía de uso](docs/guia.md) detalla cómo enviar una pista de referencia al generador y qué datos recibe cada servicio.
+
+<details>
+<summary><strong>Solución de problemas frecuentes</strong></summary>
+
+- **La separación tarda varios minutos.** Comprueba la conexión durante la primera descarga. El procesamiento depende de la memoria y la CPU del dispositivo. Puedes cancelar y probar un fragmento más corto.
+- **Falta una sesión guardada.** Comprueba que has abierto la misma dirección en el mismo perfil del navegador. Revisa también si la guardaste en Mezcla o Creación.
+- **El móvil no conecta al servidor.** Comprueba que el ordenador sigue ejecutando `npm run start:lan` y utiliza la dirección de la red privada que indica la terminal.
+- **Una referencia no se escucha en la mezcla exportada.** El reproductor sirve para escuchar y comparar. Importa una copia de audio autorizada para incorporarla a la línea de tiempo.
+
+</details>
+
+## Arquitectura
+
+![JavaScript, Node.js, WebAssembly, ONNX, HTML5 y CSS](docs/assets/tech.png)
+
+El navegador procesa y reproduce las pistas con **Web Audio API**. Un **Web Worker** ejecuta Demucs mediante ONNX Runtime y WebAssembly para mantener la interfaz disponible durante la separación. **IndexedDB** guarda los canales de audio y los ajustes de cada sesión.
+
+| Área | Archivos de entrada |
 | --- | --- |
-| [web/](web/) | Interfaz del navegador. La entrada es [index.html](web/index.html) |
-| [web/js/audio/](web/js/audio/) | Importación, reproducción, tono, secuenciador, análisis, separación y exportación |
-| [web/js/sessions/](web/js/sessions/) | Biblioteca, editor, carpetas y almacenamiento local |
-| [web/js/references/](web/js/references/) | Enlaces, metadatos y reproductores externos |
-| [web/js/assistant/](web/js/assistant/) | Instrucciones de mezcla y conexiones con motores de IA |
-| [web/js/ui/](web/js/ui/) | Controles, pistas, diálogos y cambio de tema |
-| [web/styles/](web/styles/) | Estilos por pantalla y componente |
-| [web/assets/](web/assets/) | Tipografías e imágenes |
-| [web/workers/](web/workers/) | Procesamiento de Demucs en segundo plano |
-| [web/vendor/](web/vendor/) | Bibliotecas de terceros distribuidas con la aplicación |
-| [server/](server/) | Servidor HTTP e integraciones de escritorio |
-| [scripts/](scripts/) | Compilación de la versión web |
-| [docs/](docs/) | Guías de uso y desarrollo |
-| [licenses/](licenses/) | Licencias de los recursos y dependencias |
+| Interfaz y navegación | [HTML](web/index.html) · [Inicio](web/js/main.js) · [Controles](web/js/ui/) · [Estilos](web/styles/) |
+| Procesamiento musical | [Audio](web/js/audio/) · [Separación en segundo plano](web/workers/demucs.js) |
+| Proyectos y biblioteca | [Sesiones](web/js/sessions/) · [Referencias](web/js/references/) |
+| Asistente y servicios locales | [Asistente](web/js/assistant/) · [Servidor HTTP](server/index.cjs) · [IA](server/ai.cjs) · [YouTube](server/youtube.cjs) |
+| Publicación | [Configuración del cliente](web/js/config.js) · [Compilación web](scripts/build-web.cjs) |
 
-## Componentes opcionales
+Para modificar el proyecto, empieza por la [guía de arquitectura](docs/arquitectura.md). Describe el orden de carga, el recorrido del audio y las comprobaciones que conviene hacer antes de publicar.
 
-- **Demucs** descarga [el modelo ONNX](https://huggingface.co/timcsy/demucs-web-onnx) de unos 181 MB al primer uso. Para usarlo sin conexión en el servidor local, guarda el archivo en `models/model.onnx`.
-- **YouTube** requiere [yt-dlp para Windows](https://github.com/yt-dlp/yt-dlp/releases) en `tools/yt-dlp.exe` para descargar audio autorizado desde el servidor local.
-- **Ollama y ACE-Step** requieren sus propios servicios en el ordenador. Consulta la [configuración de motores](docs/guia.md).
+## Créditos
 
-Las sesiones y referencias se guardan en el navegador de cada dispositivo y dirección web. La versión estática funciona con los motores del navegador. Los conectores de escritorio requieren el servidor local.
+Surco utiliza [Lucide](web/vendor/lucide/) para los iconos, [Barlow Condensed](web/assets/fonts/) para la tipografía, [demucs-web](web/vendor/demucs/) y [ONNX Runtime](web/vendor/onnx/) para separar pistas, y [lamejs](web/vendor/lamejs/) para codificar MP3. Los logotipos tecnológicos del README proceden de [Simple Icons](https://github.com/simple-icons/simple-icons/tree/16.41.0).
+
+[Licencias de las dependencias y recursos](licenses/)
