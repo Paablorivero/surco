@@ -1,0 +1,29 @@
+async function run(fn) {
+  if (busy || saving) return;
+  busy = true;
+  $("studio").inert = document.querySelector(".assistant").inert = true;
+  try {
+    await fn();
+  } catch (e) {
+    console.error(e);
+    msg(e.message);
+  } finally {
+    busy = false;
+    $("studio").inert = document.querySelector(".assistant").inert = false;
+    render();
+  }
+}
+function modal(title, html) {
+  $("subject").textContent = title;
+  $("body").innerHTML = html;
+  $("modal").showModal();
+}
+$("help").onclick = () =>
+  modal(
+    "Guía de Surco",
+    "<p>Al importar canciones se sustituye la demo. Añadir voz conserva la base. Pulsa Guardar antes de recargar. Recupera la sesión desde Mezcla o Creación.</p><p>En Todo elige una parte para ejecutar Demucs. Otros agrupa melodías y acompañamiento. Puede tardar varios minutos. Usa los tres puntos para ajustar el inicio y el tono.</p><p>Las reglas entienden órdenes como «sube pista 2» o «una tras otra». El secuenciador usa BPM, patrones y el tono de la primera pista activa.</p><p>" +
+      (localServices
+        ? "La IA opcional requiere Ollama o ACE-Step en el ordenador."
+        : "Demucs descarga 181 MB al primer uso. Los motores externos y las descargas de YouTube requieren la versión local.") +
+      "</p>",
+  );

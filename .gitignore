@@ -1,5 +1,5 @@
 model.onnx
-lib/yt-dlp.exe
+tools/yt-dlp.exe
 node_modules/
 .env*
 *.wav

@@ -1,0 +1,283 @@
+/* Reference library */
+#workspace #refShortcut {
+  font: 700 16px var(--display);
+  text-transform: uppercase;
+  gap: 8px;
+  letter-spacing: 0.03em;
+}
+#modal:has(#referenceHub) {
+  width: min(1120px, 96vw);
+  height: min(820px, 92svh);
+  padding: 26px 30px;
+}
+#modal:has(#referenceHub) h2 {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+.refAdd,
+.refTools,
+#refScope,
+#error,
+.refActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#modal #referenceHub :is(input, select) {
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  height: 46px;
+}
+#modal #referenceHub input {
+  flex: 1;
+}
+#referenceHub .refAdd button {
+  margin: 0;
+  height: 46px;
+  justify-content: center;
+  flex: none;
+}
+#referenceHub #error {
+  min-height: 26px;
+  font-size: 13px;
+}
+.refColumns {
+  display: grid;
+  grid-template-columns: 202px minmax(0, 1fr);
+  gap: 24px;
+}
+#refRail {
+  border-top: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#refRail button {
+  margin: 0;
+  min-height: 46px;
+  padding: 8px 10px;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#refRail small {
+  margin-left: auto;
+  color: inherit;
+}
+#refRail button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+#refRail button[aria-pressed="true"] svg {
+  color: var(--accent);
+}
+#refRail button:nth-child(4) {
+  margin-top: 16px;
+  border-top: 1px solid var(--stroke);
+  color: var(--contrast);
+}
+#modal #referenceHub .refTools select {
+  font-size: 14px;
+}
+#refScope {
+  min-height: 46px;
+  font: 700 12px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  justify-content: space-between;
+}
+#refScope button {
+  margin: 0;
+}
+#list {
+  color: var(--muted);
+}
+#referenceHub .ref {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 16px 0;
+  color: var(--ink);
+}
+#referenceHub .refDetails a {
+  font-size: 17px;
+  line-height: 1.2;
+  color: inherit;
+  letter-spacing: -0.03em;
+  display: inline;
+}
+.refDetails a:hover {
+  text-decoration: underline;
+}
+.refDetails a:after {
+  content: " ↗";
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 14px;
+}
+#referenceHub .ref p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 5px 0 0;
+}
+.refNote {
+  font-size: 13px;
+  margin-top: 3px;
+  white-space: pre-wrap;
+}
+#modal .ref .refCover {
+  position: relative;
+  background: #252525;
+  aspect-ratio: 16/9;
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+  isolation: isolate;
+}
+.refCover img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0.8;
+  z-index: -1;
+}
+.refCover svg {
+  fill: white;
+  color: white;
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 1px 5px #000b);
+}
+.refCover:hover svg {
+  fill: var(--accent);
+  color: var(--accent);
+}
+.refActions {
+  gap: 0;
+  flex-wrap: wrap;
+}
+#modal .refActions button {
+  margin: 0;
+  justify-content: center;
+}
+.refActions button[aria-pressed="true"] svg {
+  fill: var(--accent);
+  color: var(--accent);
+}
+#refPlayer {
+  padding: 10px 14px;
+  background: var(--soft);
+}
+#refPlayer iframe {
+  width: 100%;
+  border: 0;
+}
+#refPlayer a {
+  color: var(--contrast);
+}
+#refEditor textarea {
+  background: var(--soft);
+  border: 0;
+  width: 66%;
+  padding: 10px;
+  cursor: text;
+  resize: vertical;
+}
+#refEditor input,
+#refEditor select {
+  font-size: 16px;
+  background: var(--soft);
+  border: 0;
+  width: 66%;
+  min-height: 44px;
+}
+#refEditor input.url {
+  width: 100%;
+}
+#refEditor section button {
+  color: var(--contrast);
+}
+@media (max-width: 940px) {
+  .refColumns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  #refRail {
+    flex-direction: row;
+    overflow-x: auto;
+    border-top: none;
+    padding-bottom: 5px;
+  }
+  #refRail button,
+  #refRail button:nth-child(4) {
+    margin: 0;
+    border: 0;
+    flex: none;
+    min-height: 42px;
+  }
+  #refRail button:nth-child(4) {
+    order: -1;
+  }
+}
+@media (max-width: 740px) {
+  #modal:has(#referenceHub) {
+    padding: 16px;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100svh;
+    max-height: 100svh;
+  }
+  #modal:has(#referenceHub) h2 {
+    font-size: 30px;
+  }
+  .refAdd,
+  .refTools {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #modal #referenceHub :is(.refAdd, .refTools) input {
+    flex: 1 0 100%;
+    width: 100%;
+    order: -1;
+  }
+  #modal #referenceHub :is(.refAdd button, .refTools select) {
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px;
+  }
+  #referenceHub .ref {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+  }
+  #referenceHub .refDetails a {
+    font-size: 15px;
+  }
+  .refActions {
+    grid-column: 1/-1;
+    justify-content: space-between;
+    background: var(--soft);
+  }
+  #refPlayer iframe {
+    height: 205px;
+  }
+  #refShortcut span {
+    display: none;
+  }
+  #workspace #refShortcut {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 940px) {
+  #refRail {
+    position: relative;
+    scrollbar-width: thin;
+  }
+  #modal #referenceHub #url {
+    font-size: 14px;
+  }
+}

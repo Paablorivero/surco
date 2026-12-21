@@ -1,0 +1,12 @@
+{
+  "name": "surco",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.cjs --ia",
+    "start:lan": "node server/index.cjs --red",
+    "build": "node scripts/build-web.cjs"
+  }
+}

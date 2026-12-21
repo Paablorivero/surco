@@ -2,7 +2,7 @@
 
 ## En este ordenador
 
-Con Node.js 22 o superior, abre Abrir.cmd en Windows. También puedes ejecutar `node server.cjs --ia` desde esta carpeta y visitar http://127.0.0.1:4267 en Chrome o Edge. Mantén la consola abierta mientras trabajas. No hace falta instalar paquetes. No abras index.html directamente.
+Con Node.js 22 o superior, abre Abrir.cmd en Windows. También puedes ejecutar `node server/index.cjs --ia` desde esta carpeta y visitar http://127.0.0.1:4267 en Chrome o Edge. Mantén la consola abierta mientras trabajas. No hace falta instalar paquetes. No abras index.html directamente.
 
 ## En el móvil
 
@@ -25,7 +25,7 @@ Ejecuta Movil.cmd en una red privada de confianza. Comparte la aplicación por H
 
 ## Código y recursos
 
-index.html y style.css definen la interfaz. app.js contiene la reproducción Web Audio, mezcla, síntesis, análisis y exportación. server.cjs sirve los archivos y conecta con los motores locales. Bibliotecas en lib con sus licencias. Modelo [HTDemucs ONNX](https://huggingface.co/timcsy/demucs-web-onnx) mediante demucs-web. Iconos de Lucide y codificación MP3 con @breezystack/lamejs.
+Consulta el [mapa del proyecto](../README.md) para localizar el código de cada función y sus dependencias.
 
 
 
@@ -41,12 +41,12 @@ Abre Surco en http://127.0.0.1:4267 desde el ordenador. En Importar, guarda un e
 
 Usa únicamente vídeos propios o autorizados para descarga. El servicio local solicita el audio público a YouTube. No usa cuentas ni cookies de sesión. Quedan fuera los directos, los vídeos de más de 30 minutos, las fuentes de audio de más de 80 MB y los vídeos que exijan identificación. La disponibilidad puede cambiar. La descarga está desactivada desde otros dispositivos de la red. El WAV puede ocupar bastante más que el original.
 
-La utilidad para Windows en lib/yt-dlp.exe procede de https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12 . Consulta su licencia y componentes en https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE . Si YouTube cambia sus formatos, puede ser necesario actualizar esa utilidad.
+La utilidad para Windows en tools/yt-dlp.exe procede de https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12 . Consulta su licencia y componentes en https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE . Si YouTube cambia sus formatos, puede ser necesario actualizar esa utilidad.
 
 ## Sesiones y separación
 
 Tras Comenzar elige Mezcla o Creación. Abre una sesión, crea una en blanco o usa la demo. Edita el nombre en la barra superior. Guarda con Guardar o Ctrl+S. Surco también guarda la sesión actual antes de cambiar de colección o crear otra. Las sesiones incluyen el audio, sus ajustes y el historial de indicaciones en IndexedDB, dentro de este navegador y dirección. No se sincronizan entre dispositivos. Borrar los datos del sitio borra los proyectos. Exporta una copia de tu mezcla para conservarla aparte.
 
-Pulsa Separar en pistas en la barra de transporte o en el menú de tres puntos de la canción. Al terminar aparecen cuatro pistas editables con la misma posición y la original queda silenciada. Guarda de nuevo para conservar el resultado. Para aislar una parte sin añadir pistas utiliza el selector Todo. La separación se ejecuta en segundo plano en ventanas solapadas de 7,8 segundos. Cancelar detiene el proceso y mantiene la pista de entrada. El modelo y las pistas finales siguen necesitando memoria, especialmente en canciones largas. La adaptación de demucs-web en lib/src/processor.js evita ventanas innecesarias y libera los tensores de cada paso.
+Pulsa Separar en pistas en la barra de transporte o en el menú de tres puntos de la canción. Al terminar aparecen cuatro pistas editables con la misma posición y la original queda silenciada. Guarda de nuevo para conservar el resultado. Para aislar una parte sin añadir pistas utiliza el selector Todo. La separación se ejecuta en segundo plano en ventanas solapadas de 7,8 segundos. Cancelar detiene el proceso y mantiene la pista de entrada. El modelo y las pistas finales siguen necesitando memoria, especialmente en canciones largas. La adaptación de demucs-web en web/vendor/demucs/processor.js evita ventanas innecesarias y libera los tensores de cada paso.
 
 En Referencias puedes buscar por título, canal, carpeta o notas. Pulsa la estrella para marcar una favorita o la carpeta con engranaje para organizarla. Los títulos y canales de YouTube se consultan en YouTube y se guardan en este navegador. Las miniaturas y la reproducción requieren conexión. Las carpetas de referencias son independientes de las sesiones.

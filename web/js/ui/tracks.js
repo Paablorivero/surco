@@ -1,0 +1,123 @@
+function wave(c, t) {
+  let w = (c.width = 1600),
+    h = (c.height = 160),
+    g = c.getContext("2d"),
+    d = t.audio.getChannelData(0),
+    scale = d.length / w,
+    peaks = [],
+    max = 0.001;
+  for (let x = 0; x < w; x += 4) {
+    let v = 0;
+    for (
+      let i = Math.floor(x * scale);
+      i < (x + 4) * scale;
+      i += Math.max(1, Math.floor(scale / 80))
+    )
+      v = Math.max(v, Math.abs(d[i] || 0));
+    peaks.push(v);
+    max = Math.max(max, v);
+  }
+  g.fillStyle = getComputedStyle(c).getPropertyValue("--c");
+  peaks.forEach((v, i) => {
+    let y = 1 + 74 * (v / max) ** 0.68;
+    g.fillRect(i * 4, 80 - y, 3, 2 * y);
+  });
+}
+function render() {
+  $("empty").hidden = !!tracks.length;
+  let el = $("tracks"),
+    D = duration();
+  pos = Math.min(pos, D);
+  el.innerHTML =
+    '<div class="row"><div class="count">' +
+    tracks.length +
+    ' PISTAS</div><div class="ruler">' +
+    Array.from({ length: 9 }, (_, i) => "<span>" + fmt((i * D) / 8) + "</span>").join("") +
+    '</div></div><div id="cursor"></div>';
+  tracks.forEach((t, i) => {
+    let r = document.createElement("div");
+    r.className = "row";
+    r.style.setProperty("--c", colors[i % colors.length]);
+    r.innerHTML =
+      '<div class="info"><div class="name"><div class="dot"></div><span></span><button aria-label="Editar pista">' +
+      icon("ellipsis") +
+      '</button></div><div class="tools"><select aria-label="Separar con Demucs">' +
+      parts.map((x) => "<option>" + x + "</option>").join("") +
+      '</select><button aria-label="Silenciar">' +
+      icon(t.mute ? "volume-x" : "volume-2") +
+      '</button><input aria-label="Nivel de pista" type="range" max="150" value="' +
+      t.vol +
+      '"></div></div><div class="wave"><canvas></canvas></div>';
+    el.append(r);
+    let q = (s) => r.querySelector(s);
+    q("span").textContent = t.name;
+    q(".tools button").setAttribute("aria-pressed", String(t.mute));
+    q(".tools button").setAttribute("aria-label", t.mute ? "Activar sonido" : "Silenciar");
+    q("select").title = "Parte de la pista · " + t.name;
+    q("select").selectedIndex = t.part;
+    q("select").onchange = (e) =>
+      run(async () => {
+        stop();
+        await separate(t, e.target.selectedIndex);
+      });
+    paintFader(q("input"));
+    q("input").oninput = (e) => {
+      t.vol = +e.target.value;
+      if (nodes[i] && !t.mute) nodes[i].g.gain.value = t.vol / 100;
+    };
+    q(".tools button").onclick = () => {
+      t.mute = !t.mute;
+      if (nodes[i]) nodes[i].g.gain.value = t.mute ? 0 : t.vol / 100;
+      render();
+    };
+    q(".name button").onclick = () => editTrack(t);
+    let c = q("canvas");
+    c.style.width = (t.audio.duration / D) * 100 + "%";
+    c.style.left = (t.offset / D) * 100 + "%";
+    c.style.opacity = t.mute ? 0.25 : 1;
+    wave(c, t);
+  });
+  el.querySelectorAll(".wave,.ruler").forEach(
+    (r) =>
+      (r.onclick = (e) => seek((D * (e.clientX - r.getBoundingClientRect().left)) / r.offsetWidth)),
+  );
+  icons();
+}
+function editTrack(t) {
+  modal(
+    t.name,
+    '<label>Inicio en segundos<input id="offset" type="number" min="0" max="600" step=".1" value="' +
+      t.offset +
+      '"></label><label>Semitonos<input type="number" min="-12" max="12" id="pitch" value="' +
+      t.pitch +
+      '"></label><label>Filtro y compresión vocal<input type="checkbox" id="fx" ' +
+      (t.fx ? "checked" : "") +
+      '></label><button id="match" class="line">Estimar tono con otra pista</button><button id="save" class="dark">Aplicar cambios</button><button id="remove">Eliminar pista</button>',
+  );
+  $("body").insertAdjacentHTML(
+    "beforeend",
+    '<button class="line" id="splitThis">Separar en pistas</button>',
+  );
+  $("splitThis").onclick = () => splitMenu(t);
+  $("match").onclick = () => {
+    let ref = tracks.find((x) => x !== t && !x.mute && !/ritmo/i.test(x.name));
+    if (!ref) return ($("match").textContent = "Falta una referencia activa");
+    $("pitch").value = ((keyOf(ref.audio) - keyOf(t.base || t.original) + 18) % 12) - 6;
+    $("match").textContent = "Referencia · " + ref.name;
+  };
+  $("save").onclick = () => {
+    stop();
+    t.offset = clamp(+$("offset").value, 0, 600);
+    t.pitch = clamp(+$("pitch").value, -12, 12);
+    t.fx = $("fx").checked;
+    t.audio = shifted(t.base || t.original, t.pitch);
+    $("modal").close();
+    render();
+  };
+  $("remove").onclick = () => {
+    stop();
+    tracks.splice(tracks.indexOf(t), 1);
+    $("modal").close();
+    render();
+  };
+}

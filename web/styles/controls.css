@@ -1,0 +1,712 @@
+/* Surco controls */
+:root {
+  --cut: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  --display: BarlowC, "Arial Narrow", Arial, sans-serif;
+}
+body {
+  --action: #ff6238;
+  --action-ink: #191a18;
+  --hover: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+button,
+.go,
+.open,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    transform 0.12s;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.52;
+  cursor: wait;
+}
+button svg,
+.open svg,
+.go svg {
+  stroke-width: 2.1;
+}
+button:active:not(:disabled),
+.go:active {
+  transform: translateY(2px);
+}
+:is(button, a, select, input, textarea, [contenteditable]):focus-visible {
+  outline: 2px solid #ef592e;
+  outline-offset: 3px;
+}
+#studio :is(button, input, select):focus-visible {
+  outline-color: var(--c, #fff);
+}
+header button,
+.open,
+.go,
+#workspace :is(nav, .categories, .topline .right, .projectActions, .bar, .foot, .folderBar) button,
+#workspace :is(#apply, #cancelJob, #unfilter),
+dialog button {
+  font: 700 16px/1.1 var(--display);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+#workspace :is(.projectActions, .topline .right) button {
+  font-size: 17px;
+}
+#workspace :is(#newSession, #store, #apply),
+dialog .orange,
+#play {
+  background: var(--action);
+  color: var(--action-ink);
+}
+#workspace :is(#newSession, #store, #apply),
+dialog :is(.orange, .dark),
+.go,
+#assistantToggle {
+  clip-path: var(--cut);
+}
+#workspace :is(#newSession, #store, #apply):hover,
+dialog .orange:hover,
+#play:hover {
+  background: #ff8259;
+  color: #111;
+}
+:is(#store, #apply, #newSession, #assistantToggle, .orange, .dark, .go):focus-visible {
+  outline-offset: -5px;
+  outline-color: currentColor;
+}
+.go {
+  font: italic 700 23px/1 var(--display);
+  padding: 17px 22px 17px 26px;
+  gap: 46px;
+  letter-spacing: 0.04em;
+}
+.go svg,
+.open svg {
+  transition: transform 0.16s;
+}
+.go:hover svg {
+  transform: translateX(5px);
+}
+.open:hover svg {
+  transform: translate(2px, -2px);
+}
+header .theme,
+#mobilebar .theme {
+  color: var(--muted);
+}
+#mobilebar .categories button,
+aside nav button {
+  min-height: 44px;
+  gap: 12px;
+}
+#workspace :is(aside nav, .categories) .active {
+  background: var(--ink) !important;
+  color: var(--paper);
+  box-shadow: none;
+}
+#workspace :is(aside nav, .categories) .active svg {
+  color: var(--accent);
+}
+#workspace #views button {
+  font-size: 17px;
+  letter-spacing: 0.035em;
+  padding-inline: 8px;
+}
+#views button[aria-pressed="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 -4px var(--accent);
+}
+#workspace #makeFolder {
+  background: var(--soft);
+  min-height: 38px;
+  padding: 0 16px;
+}
+#workspace
+  :is(
+    #makeFolder,
+    #demo,
+    #clear,
+    #organize,
+    .fileRecord,
+    #menu,
+    #hamburger,
+    #edit,
+    #fold,
+    #closeAI
+  ):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+#workspace #add {
+  background: var(--soft);
+  color: var(--ink);
+}
+#workspace #add:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.projectActions #demo {
+  gap: 9px;
+}
+#demo svg {
+  width: 15px;
+  fill: currentColor;
+}
+#workspace #newSession {
+  font: italic 700 19px/1 var(--display);
+  letter-spacing: 0.035em;
+  padding: 0 26px 0 20px;
+}
+#newSession svg {
+  stroke-width: 2.8;
+}
+#workspace #folders button {
+  clip-path: var(--cut);
+}
+#workspace #folders button small,
+#total {
+  font: 700 14px var(--display);
+}
+#total {
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 0;
+}
+#sessions .openRecord:hover {
+  background: var(--hover);
+}
+#sessions .openRecord:hover svg {
+  transform: translate(2px, -2px);
+  color: var(--accent);
+}
+#sessions .fileRecord {
+  padding: 10px;
+  height: 44px;
+  width: 44px;
+}
+#studio button {
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+#studio :is(.bar, .foot) button:hover:not(#play, #assistantToggle),
+#studio :is(.name, .tools) button:hover {
+  background: #ffffff17;
+  color: #fff;
+}
+#studio #loop.on {
+  background: #ff63351f;
+}
+#studio #play {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+#studio #bounce {
+  background: #f8f6ec;
+  color: #181917;
+  padding: 0 15px;
+}
+#studio .bar #bounce:hover,
+#studio .foot #assistantToggle:hover,
+#assistantToggle[aria-expanded="true"] {
+  background: var(--action);
+  color: #171717;
+}
+#studio #assistantToggle::before {
+  content: "";
+  width: 13px;
+  height: 16px;
+  transform: skew(-16deg);
+  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px);
+}
+#assistantToggle svg {
+  display: none;
+}
+#studio :is(.name, .tools) button {
+  min-height: 32px;
+  min-width: 32px;
+}
+#studio .tools button[aria-pressed="true"] {
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+#studio .tools {
+  margin-top: 7px;
+  gap: 6px;
+}
+#studio .info {
+  padding-block: 14px;
+}
+#studio input[type="range"] {
+  --fader: var(--c, #f6f5f0);
+  appearance: none;
+  height: 32px;
+  background: linear-gradient(
+      to right,
+      var(--fader) 0 var(--level, 50%),
+      #555653 var(--level, 50%) 100%
+    )
+    center/100% 3px no-repeat;
+  border: 0;
+  margin: 0;
+  cursor: ew-resize;
+}
+#studio input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 18px;
+  border: 0;
+  background: var(--fader);
+  box-shadow: 0 0 0 2px #252625;
+}
+#studio input[type="range"]::-moz-range-thumb {
+  width: 9px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--fader);
+}
+#studio input[type="range"]:hover {
+  filter: brightness(1.16);
+}
+#studio .tools input {
+  min-width: 36px;
+  flex: 1;
+}
+#workspace #chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+#workspace #chips button {
+  font-size: 13px;
+  line-height: 1.1;
+  text-align: left;
+  background: var(--soft);
+  color: var(--ink);
+  min-height: 42px;
+  border: 0;
+  padding: 7px 10px;
+  justify-content: space-between;
+}
+#chips button:after {
+  content: "↗";
+  color: var(--muted);
+  font-size: 15px;
+}
+#workspace #chips button:hover {
+  background: var(--selected);
+}
+#workspace #apply {
+  height: 46px;
+  justify-content: space-between;
+  font-size: 18px;
+  padding: 0 20px;
+}
+#workspace .entry {
+  padding: 8px 0 0;
+  background: none;
+}
+#workspace .entry textarea {
+  padding: 8px;
+  cursor: text;
+}
+#workspace .assistant {
+  gap: 16px;
+}
+#workspace .prompthead strong {
+  font: italic 700 31px/1.05 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+#workspace .prompthead strong svg {
+  display: none;
+}
+#workspace .aiTitle {
+  border: 0;
+  padding: 0;
+}
+#workspace .aiTitle small {
+  border-left: 6px solid var(--accent);
+  padding: 4px 10px;
+}
+dialog {
+  padding: 24px 26px;
+  border: 0;
+  max-height: 90svh;
+  box-shadow: 0 24px 90px #0005;
+}
+dialog::backdrop {
+  background: #11120fd9;
+}
+dialog h2 {
+  font: italic 700 31px/1.05 var(--display);
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  margin: 4px 42px 22px 0;
+  overflow-wrap: anywhere;
+}
+dialog h2:before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 5px;
+  margin: 0 0 10px 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 9px);
+  transform: skew(-20deg);
+}
+dialog form button {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+  background: var(--soft);
+  color: var(--ink);
+  margin: 0;
+}
+dialog form button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+#modal #body > button {
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding: 12px 16px;
+  justify-content: center;
+  margin: 9px 0;
+}
+#modal #body > button:is(.line, #back),
+.ref .line {
+  border: 0;
+  background: var(--soft);
+  color: var(--ink);
+}
+#modal #body > button.line:hover,
+.ref .line:hover {
+  background: var(--selected);
+}
+#modal #body > button:is(#mp3, #wav) {
+  display: flex;
+  justify-content: space-between;
+}
+:is(#mp3, #wav):after {
+  content: "↓";
+  font: 20px/1 Arial;
+}
+#modal #body > #remove {
+  color: var(--contrast);
+  margin-bottom: 0;
+}
+#modal #body > #remove:hover {
+  background: var(--selected);
+}
+#modal #body:has(#splitThis) {
+  display: flex;
+  flex-direction: column;
+}
+#modal #splitThis {
+  order: 1;
+}
+#modal #save {
+  order: 2;
+}
+#modal #remove {
+  order: 3;
+}
+#modal label {
+  font-weight: 600;
+  gap: 10px;
+  margin: 10px 0;
+}
+#modal input:not([type="checkbox"]),
+#modal select,
+#workspace #engine {
+  border: 0;
+  border-bottom: 2px solid var(--stroke);
+  border-radius: 0;
+  background-color: var(--soft);
+  color: var(--ink);
+  font-size: 15px;
+  min-height: 45px;
+  padding: 9px 12px;
+}
+#modal input:not([type="checkbox"]) {
+  cursor: text;
+  font-weight: 400;
+}
+#modal input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border: 0;
+  background: var(--muted);
+  cursor: pointer;
+}
+#modal input[type="checkbox"]:checked {
+  background: var(--action);
+}
+#modal input[type="checkbox"]:before {
+  display: block;
+  content: "";
+  height: 18px;
+  width: 17px;
+  background: var(--paper);
+  transition: transform 0.15s;
+}
+#modal input[type="checkbox"]:checked:before {
+  background: #151615;
+  transform: translateX(21px);
+}
+#modal input:focus-visible,
+#modal select:focus-visible,
+#workspace #engine:focus-visible {
+  outline: 0;
+  border-bottom: 2px solid var(--accent);
+}
+#modal input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#modal .ref .right {
+  gap: 6px;
+}
+#modal .ref button {
+  min-height: 40px;
+  padding: 0 10px;
+  margin: 2px 0;
+  gap: 6px;
+}
+#modal .ref .right button:last-child {
+  margin-left: auto;
+}
+#modal .ref .right button:last-child:hover {
+  background: var(--selected);
+  color: var(--contrast);
+}
+
+/* Native controls retain their keyboard and form behavior */
+#studio .tools select {
+  width: 110px;
+  min-width: 0;
+  height: 34px;
+  background-color: #363736;
+  color: #fff;
+  padding-inline: 9px;
+  font: 700 15px/1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#studio .tools select:hover {
+  background: #434442;
+}
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  #workspace select,
+  #modal select {
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  select::picker-icon {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    margin: 0 4px 0 auto;
+    flex-shrink: 0;
+    transition: transform 0.14s;
+  }
+  select:open::picker-icon {
+    transform: translateY(2px) rotate(225deg);
+  }
+  #studio .tools select::picker-icon {
+    color: var(--c);
+  }
+  #studio .tools select:open {
+    color: #141514;
+    background: var(--c);
+  }
+  #studio .tools select:open::picker-icon {
+    color: inherit;
+  }
+  select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 0;
+    border-top: 3px solid var(--c, var(--accent));
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow:
+      0 10px 24px #0003,
+      0 0 0 1px #8883;
+    max-height: min(350px, 51svh);
+    max-width: calc(100vw - 24px);
+    overscroll-behavior: contain;
+  }
+  #studio select::picker(select) {
+    min-width: 172px;
+    --surface: #292a28;
+    --ink: #f7f8f2;
+    --hover: #41423f;
+    --soft: #383937;
+  }
+  select option {
+    padding: 10px 12px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    font: 600 14px/1.3 Arial;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  select option:checked {
+    background: var(--soft);
+    font-weight: 700;
+  }
+  select option:is(:hover, :focus-visible) {
+    background: var(--hover);
+    outline: none;
+  }
+  select option::checkmark {
+    content: "";
+    order: 1;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: var(--c, var(--accent));
+    margin-left: auto;
+    transform: skew(-12deg);
+  }
+  #studio select option:checked {
+    color: var(--c);
+  }
+}
+@media (max-width: 740px) {
+  #workspace :is(.projectActions, .topline .right) button {
+    font-size: 15px;
+  }
+  #workspace .topline .right button {
+    gap: 4px;
+    min-height: 42px;
+  }
+  #workspace #newSession {
+    font-size: 17px;
+    padding: 0 16px;
+  }
+  #workspace #views button {
+    font-size: 15px;
+    padding-inline: 3px;
+  }
+  #workspace #mobilebar .categories button {
+    min-height: 42px;
+  }
+  #workspace #mobilebar .theme {
+    font-size: 14px;
+  }
+  #studio .tools select {
+    width: 100%;
+    height: 38px;
+  }
+  #studio .tools input {
+    max-width: 78px;
+  }
+  #studio .info {
+    padding: 9px;
+  }
+  #studio .bar button:not(#play) {
+    min-height: 40px;
+    padding: 7px;
+  }
+  #studio .bar #bounce {
+    background: none;
+    color: #fff;
+  }
+  #studio :is(.name, .tools) button {
+    min-height: 36px;
+  }
+  #studio #assistantToggle {
+    padding: 0 12px;
+  }
+  #studio .foot button {
+    font-size: 15px;
+    min-height: 42px;
+  }
+  #modal {
+    padding: 20px;
+  }
+  #modal input:not([type="checkbox"]),
+  #modal select,
+  #workspace #engine {
+    font-size: 16px;
+  }
+  #modal label {
+    font-size: 13px;
+  }
+  #modal :is(label input:not([type="checkbox"]), label select) {
+    width: 56%;
+  }
+  #modal .ref button {
+    font-size: 14px;
+  }
+  .go {
+    font-size: 21px;
+    padding: 15px 20px;
+  }
+}
+@media (max-width: 375px) {
+  #studio .bar button:not(#play) {
+    padding: 5px;
+  }
+  #studio #play {
+    width: 38px;
+    height: 38px;
+  }
+  #workspace .topline .right button {
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  #workspace #views button {
+    font-size: 14px;
+  }
+  #studio .foot button {
+    font-size: 14px;
+  }
+  #workspace #mobilebar .theme {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+#workspace #chips button:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.ai-open .topline h1 {
+  margin-left: 8px;
+}
+#studio .tools select {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,130 @@
+function conversation(line) {
+  if (line) historyLines.push(line);
+  const box = $("conversation");
+  box.replaceChildren();
+  for (let item of historyLines) {
+    let p = document.createElement("p");
+    p.textContent = item;
+    box.append(p);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+function panel(show) {
+  page.classList.toggle("ai-open", show);
+  $("assistantToggle").setAttribute("aria-expanded", show);
+}
+function openEditor() {
+  paintFader(document.getElementById("master"));
+  page.classList.add("editing");
+  drawer(false);
+  panel(creating && innerWidth > 1050);
+  $("modal").close();
+  $("modeName").textContent = creating ? "Creación" : "Mezcla";
+  $("loop").classList.toggle("on", loop);
+  render();
+  window.scrollTo(0, 0);
+}
+async function restore(record) {
+  if (busy || saving) return;
+  busy = true;
+  $("catalogue").inert = true;
+  try {
+    const next = [];
+    for (const item of record.tracks) {
+      let original = await decode(item.original),
+        base = item.base ? await decode(item.base) : original;
+      next.push({ ...item, original, base, audio: shifted(base, item.pitch) });
+    }
+    reset();
+    projectInfo = infoFor(record);
+    tracks = next;
+    sessionId = record.id;
+    demo = record.demo;
+    mode(record.createdMode);
+    $("title").textContent = record.title;
+    $("master").value = record.master;
+    loop = record.loop;
+    historyLines = record.historyLines;
+    conversation();
+    $("prompt").value = record.prompt;
+    $("engine").selectedIndex = record.engine;
+    openEditor();
+    msg("Sesión recuperada");
+  } catch (e) {
+    $("catalogNote").textContent = "No se pudo recuperar el audio de esta sesión.";
+  } finally {
+    busy = false;
+    $("catalogue").inert = false;
+  }
+}
+async function library(v) {
+  if (busy || saving) return;
+  if (sessionId && !(await persist())) return;
+  stop();
+  drawer(false);
+  panel(false);
+  page.classList.remove("editing");
+  if (category !== v) selectedFolder = null;
+  category = v;
+  sessionId = null;
+  reset();
+  render();
+  $("mix").classList.toggle("active", !v);
+  $("create").classList.toggle("active", v);
+  $("mixTab").classList.toggle("active", !v);
+  $("createTab").classList.toggle("active", v);
+  $("collection").textContent = v ? "Creación" : "Mezcla";
+  $("catalogNote").textContent = "Las sesiones se guardan en este navegador.";
+  const list = $("sessions");
+  list.replaceChildren();
+  try {
+    let db = await database;
+    await loadLibrary(v);
+  } catch {
+    $("catalogNote").textContent = "Almacenamiento no disponible en este navegador.";
+  }
+}
+async function newProject(v, sample = false) {
+  if (busy || saving) return;
+  if (sessionId && !(await persist())) return;
+  busy = true;
+  let number;
+  try {
+    number = await nextSerial(v);
+  } catch {
+    number = uid().toUpperCase();
+  } finally {
+    busy = false;
+  }
+  projectInfo = { number, genre: "", bpm: "", folder: "" };
+  if (selectedFolder && view !== "all") projectInfo[view] = selectedFolder;
+  if (sample) projectInfo.bpm = "96";
+  reset();
+  sessionId = uid();
+  mode(v);
+  category = v;
+  loop = false;
+  $("master").value = 85;
+  historyLines = [];
+  conversation();
+  $("title").textContent = (v ? "Creación" : "Mezcla") + " " + serialLabel(number);
+  if (sample) {
+    compose("sesion 96 bpm");
+    demo = true;
+  }
+  openEditor();
+  await persist();
+}
+
+$("edit").onclick = () => {
+  $("title").focus();
+  getSelection().selectAllChildren($("title"));
+};
+$("title").onkeydown = (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    e.target.blur();
+  }
+};
+$("title").onblur = (e) =>
+  (e.target.textContent = e.target.textContent.trim().slice(0, 55) || "Mi sesión");
