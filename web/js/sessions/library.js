@@ -118,14 +118,14 @@ function drawLibrary() {
     edit.setAttribute("aria-label", edit.title);
     edit.innerHTML = icon("folder-cog");
     edit.onclick = () => organizer(record);
-    row.append(open, edit);
+    const sleeve = document.createElement("div");
+    sleeve.className = "sleeve";
+    sleeve.setAttribute("aria-hidden", "true");
+    sleeve.style.setProperty("--press", ((record.number || 1) % 4) * 70 + "deg");
+    row.append(sleeve, open, edit);
     list.append(row);
   }
-  if (!visible.length)
-    list.textContent =
-      selectedFolder !== null
-        ? "Carpeta vacía. Pulsa Nueva sesión para crear una aquí."
-        : "Crea una sesión o prueba la demo para empezar.";
+  drawQuickStart(visible.length === 0);
   icons();
 }
 for (let button of $("views").children)
@@ -238,3 +238,68 @@ function organizer(record) {
     }
   };
 }
+
+function drawQuickStart(empty) {
+  const panel = $("quickStart");
+  panel.hidden = !empty;
+  panel.replaceChildren();
+  if (!empty) return;
+  if (!category) {
+    const drop = document.createElement("button");
+    drop.className = "dropStart";
+    drop.innerHTML =
+      icon("audio-lines") +
+      "<span>Importar audio</span><small>Arrastra una canción aquí o selecciona archivos</small>";
+    drop.onclick = () => $("startFiles").click();
+    drop.ondragover = (event) => {
+      event.preventDefault();
+      drop.classList.add("dragging");
+    };
+    drop.ondragleave = () => drop.classList.remove("dragging");
+    drop.ondrop = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      drop.classList.remove("dragging");
+      startWithFiles([...event.dataTransfer.files]);
+    };
+    panel.append(drop);
+    return;
+  }
+  const heading = document.createElement("h2");
+  heading.textContent = "Empieza con una base";
+  panel.append(heading);
+  const beats = [
+    ["Lo-fi", 80],
+    ["Hip hop", 96],
+    ["House", 124],
+  ];
+  for (const [style, tempo] of beats) {
+    const bpm = selectedFolder && view === "bpm" ? selectedFolder : tempo;
+    const button = document.createElement("button");
+    button.className = "beatStart";
+    button.innerHTML = '<i aria-hidden="true"></i><span></span><small></small>' + icon("plus");
+    button.querySelector("span").textContent = style;
+    button.querySelector("small").textContent = bpm + " BPM";
+    button.onclick = () => newProject(true, false, style.toLowerCase() + " a " + bpm + " bpm");
+    panel.append(button);
+  }
+}
+
+async function startWithFiles(files) {
+  if (busy || saving || !files.length || sessionId) return;
+  const audio = files.filter(
+    (f) => f.type.startsWith("audio/") || /\.(wav|mp3|flac|m4a|ogg|aac|aif|aiff)$/i.test(f.name),
+  );
+  if (!audio.length) {
+    $("catalogNote").textContent = "Elige un archivo de audio compatible.";
+    return;
+  }
+  await newProject(false);
+  await importFiles(audio, false);
+  if (tracks.length) await persist();
+}
+$("startFiles").onchange = (event) => {
+  const files = [...event.target.files];
+  event.target.value = "";
+  startWithFiles(files);
+};

@@ -195,6 +195,7 @@
       <section id="catalogue">
         <div class="libraryHeading">
           <h1 id="collection"></h1>
+          <p id="modeIntro"></p>
           <div class="projectActions">
             <button id="newSession" aria-label="Nueva sesión">
               <i data-lucide="plus"></i>
@@ -206,6 +207,7 @@
             </button>
           </div>
         </div>
+        <input type="file" id="startFiles" multiple accept="audio/*" hidden />
         <div class="folderBar">
           <div id="views">
             <button data-view="all">Todas</button>
@@ -227,6 +229,7 @@
           </button>
         </div>
         <div id="sessions"></div>
+        <div id="quickStart" hidden></div>
         <p id="catalogNote"></p>
       </section>
       <main>

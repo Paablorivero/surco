@@ -18,7 +18,7 @@ function reset() {
   pos = 0;
 }
 function importFiles(files, v) {
-  run(async () => {
+  return run(async () => {
     stop();
     for (let f of files) {
       msg("Leyendo " + f.name);

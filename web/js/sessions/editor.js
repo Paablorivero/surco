@@ -73,6 +73,11 @@ async function library(v) {
   $("create").classList.toggle("active", v);
   $("mixTab").classList.toggle("active", !v);
   $("createTab").classList.toggle("active", v);
+  $("catalogue").dataset.mode = v ? "create" : "mix";
+  $("modeIntro").textContent = v
+    ? "Construye una base y añade tu voz por capas."
+    : "Separa voces e instrumentos y mezcla tus pistas.";
+  $("quickStart").hidden = true;
   $("collection").textContent = v ? "Creación" : "Mezcla";
   $("catalogNote").textContent = "Las sesiones se guardan en este navegador.";
   const list = $("sessions");
@@ -84,7 +89,7 @@ async function library(v) {
     $("catalogNote").textContent = "Almacenamiento no disponible en este navegador.";
   }
 }
-async function newProject(v, sample = false) {
+async function newProject(v, sample = false, beat = "") {
   if (busy || saving) return;
   if (sessionId && !(await persist())) return;
   busy = true;
@@ -108,7 +113,11 @@ async function newProject(v, sample = false) {
   historyLines = [];
   conversation();
   $("title").textContent = (v ? "Creación" : "Mezcla") + " " + serialLabel(number);
-  if (sample) {
+  if (beat) {
+    compose(beat);
+    historyLines = [beat, "Surco / Base de 8 compases"];
+    conversation();
+  } else if (sample) {
     compose("sesion 96 bpm");
     demo = true;
   }
