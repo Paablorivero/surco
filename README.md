@@ -1,17 +1,23 @@
-![Surco · Estudio musical web](docs/assets/banner.png)
+![Surco](docs/assets/banner.png)
 
 <p align="center">
-  <a href="https://surco-estudio-musical-7k4m.magneticduck16.chatgpt.site"><strong>Abrir el estudio privado</strong></a>
+  <a href="https://surco-estudio-musical-7k4m.magneticduck16.chatgpt.site"><strong>Abrir Surco</strong></a>
   &nbsp; · &nbsp; <a href="#arranque-local">Arranque local</a>
   &nbsp; · &nbsp; <a href="docs/guia.md">Guía de uso</a>
   &nbsp; · &nbsp; <a href="docs/arquitectura.md">Arquitectura</a>
 </p>
 
-**Surco** es un estudio de producción musical en español que funciona en el navegador. Puedes partir de una canción, separar la voz del acompañamiento, combinarla con otra base y exportar el resultado. También puedes crear una instrumental desde cero con el secuenciador.
+**Surco** es un estudio de producción musical en español que funciona en el navegador y cuenta con un proyecto para iOS. Puedes partir de una canción, separar la voz del acompañamiento, combinarla con otra base y exportar el resultado. También puedes crear una instrumental desde cero con el secuenciador.
 
 ![Sesión Medianoche en Surco con tres pistas de ritmo, teclas y bajo y el asistente de creación abierto](docs/assets/estudio.png)
 
 *Sesión «Medianoche». La indicación «House a 124 BPM» genera ocho compases con pistas independientes de ritmo, teclas y bajo.*
+
+## Surco en iPhone
+
+Abre [Surco](https://surco-estudio-musical-7k4m.magneticduck16.chatgpt.site/) en Safari y pulsa **Compartir → Añadir a pantalla de inicio**. Activa **Abrir como app web** si aparece y toca **Añadir**. Abre Surco desde su icono para crear tus sesiones.
+
+El [proyecto para iOS](mobile/README.md) permite compilar una versión con Capacitor y Xcode. Requiere firma y pruebas en un dispositivo antes de su distribución.
 
 ## Tu primera sesión
 
@@ -27,7 +33,7 @@ Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar d
 **Guardar** conserva el proyecto editable en el navegador. **Exportar** genera un archivo estéreo a 44,1 kHz en WAV de 16 bits o MP3 de 192 kbps.
 
 > [!IMPORTANT]
-> Las sesiones y referencias se almacenan por navegador, dispositivo y dirección web. La web privada y el servidor local tienen bibliotecas independientes. Al borrar los datos del sitio se eliminan los proyectos guardados en ese navegador.
+> Las sesiones y referencias se almacenan por navegador, dispositivo y dirección web. La versión alojada y el servidor local tienen bibliotecas independientes. Al borrar los datos del sitio se eliminan los proyectos guardados en ese navegador.
 
 ## Arranque local
 

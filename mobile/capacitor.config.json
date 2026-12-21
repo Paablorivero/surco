@@ -1,0 +1,6 @@
+{
+  "appId": "com.paablorivero.surco",
+  "appName": "Surco",
+  "webDir": "../dist",
+  "ios": { "contentInset": "never" }
+}

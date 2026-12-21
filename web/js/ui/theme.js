@@ -1,5 +1,6 @@
 function theme(dark) {
   page.classList.toggle("night", dark);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#111110" : "#f4f1e9";
   document.querySelectorAll(".theme").forEach((el, i) => {
     const text = dark ? "Modo claro" : "Modo oscuro";
     el.innerHTML = icon(dark ? "sun" : "moon") + (i ? text : "");
@@ -12,7 +13,7 @@ function theme(dark) {
   });
   icons();
 }
-theme(getPref("dark", false));
+theme(getPref("dark", true));
 function drawer(show) {
   $("hamburger").setAttribute("aria-expanded", show);
   page.classList.toggle("drawer", show);

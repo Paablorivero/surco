@@ -27,15 +27,6 @@ header {
   width: 49%;
   padding: 65px 0 80px 6vw;
 }
-.copy small {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  letter-spacing: 2px;
-}
-.copy b {
-  background: #ff572d;
-}
 .copy h1 {
   display: block;
   font-size: clamp(54px, 7.3vw, 132px);

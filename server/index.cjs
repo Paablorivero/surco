@@ -8,6 +8,7 @@ const contentTypes = {
   ".js": "text/javascript",
   ".mjs": "text/javascript",
   ".png": "image/png",
+  ".webmanifest":"application/manifest+json",
   ".woff2": "font/woff2",
   ".wasm": "application/wasm",
 };

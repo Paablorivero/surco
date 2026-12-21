@@ -56,10 +56,13 @@ $("export").onclick = () => {
       run(async () => {
         $("modal").close();
         msg("Procesando audio…");
-        let a = await renderAudio(),
-          link = document.createElement("a");
-        link.href = URL.createObjectURL(ext === "wav" ? wav(a) : await mp3(a));
-        link.download = $("title").textContent + "." + ext;
+        const a = await renderAudio();
+        const blob = ext === "wav" ? wav(a) : await mp3(a);
+        const name = $("title").textContent.replace(/[\\/:*?"<>|]/g, "-") + "." + ext;
+        if (await offerIOSExport(blob, name)) return;
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         msg("Archivo preparado · " + link.download);

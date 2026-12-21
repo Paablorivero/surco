@@ -61,7 +61,7 @@ function route() {
   page.classList.toggle("landing", landing);
   if (landing) stop();
   else if (!sessionId) library(category);
-  document.title = landing ? "Surco · Estudio musical" : "Sesiones · Surco";
+  document.title = landing ? "Surco" : "Sesiones · Surco";
   window.scrollTo(0, 0);
 }
 window.onhashchange = route;

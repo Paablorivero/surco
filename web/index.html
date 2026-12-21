@@ -2,9 +2,15 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <title>Surco · Estudio musical</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/surco-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/surco-180.png" />
+    <meta name="theme-color" content="#111110" />
+    <meta name="apple-mobile-web-app-title" content="Surco" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Surco</title>
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
     <link rel="stylesheet" href="styles/editor.css" />
@@ -12,6 +18,7 @@
     <link rel="stylesheet" href="styles/typography.css" />
     <link rel="stylesheet" href="styles/controls.css" />
     <link rel="stylesheet" href="styles/references.css" />
+    <link rel="stylesheet" href="styles/identity.css" />
   </head>
   <body class="landing">
     <header>
@@ -43,25 +50,36 @@
       </div>
     </header>
     <div id="cover">
-      <div class="art">
-        <div class="disc"></div>
+      <div class="art" aria-hidden="true">
+        <div class="disc">
+          <div class="label">
+            <svg
+              width="48"
+              height="38"
+              viewBox="0 0 48 38"
+              fill="none"
+              stroke="#ff5027"
+              stroke-width="3.5"
+            >
+              <g transform="skewX(-19) translate(7 0)">
+                <ellipse cx="13" cy="19" rx="10" ry="16" />
+                <ellipse cx="21" cy="19" rx="10" ry="16" />
+                <ellipse cx="29" cy="19" rx="10" ry="16" />
+              </g>
+            </svg>
+          </div>
+        </div>
         <div class="shot"></div>
       </div>
       <div class="copy">
-        <small>
-          <b></b>
-          ESTUDIO MUSICAL ONLINE
-        </small>
         <h1>
-          Tu música,
+          Mezcla<span>.</span>
           <br />
-          a tu
-          <em>manera.</em>
+          <em>
+            Crea<span>.</span>
+          </em>
         </h1>
-        <p>
-          Separa voces e instrumentos, mezcla canciones y crea bases desde el navegador. Escucha
-          cada cambio y descarga tu mezcla en MP3 o WAV.
-        </p>
+        <p>Separa voces e instrumentos, crea tus propias bases y exporta la mezcla en MP3 o WAV.</p>
         <a class="go" href="#estudio">
           Comenzar
           <i data-lucide="arrow-right"></i>
@@ -359,6 +377,7 @@
     <script src="js/audio/separation.js"></script>
     <script src="js/sessions/storage.js"></script>
     <script src="js/sessions/editor.js"></script>
+    <script src="js/ui/ios.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,244 @@
+/* Identidad visual y áreas seguras de iOS */
+body {
+  --paper: #f4f1e9;
+  --ink: #151513;
+  --action: #ff5b2a;
+  --accent: #ff5b2a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  padding: var(--safe-top) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+}
+body.night {
+  --paper: #111110;
+  --ink: #f4f1e9;
+  --surface: #1a1a19;
+  --soft: #282825;
+  --muted: #bcbab2;
+  --stroke: #383834;
+}
+header {
+  height: 76px;
+  border-color: var(--stroke);
+}
+.brand {
+  font-weight: 1000;
+  letter-spacing: -0.07em;
+}
+#cover {
+  min-height: calc(100svh - 76px - var(--safe-top));
+  padding-bottom: var(--safe-bottom);
+}
+.copy {
+  padding-block: 5vw;
+  z-index: 1;
+}
+.copy h1 {
+  font: italic 700 clamp(94px, 12.4vw, 210px)/0.8 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  margin: 0 0 34px -0.025em;
+}
+.copy h1 em {
+  color: var(--accent);
+  font-style: inherit;
+}
+.copy h1 span {
+  color: var(--accent);
+}
+.copy p {
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.45;
+  max-width: 22em;
+  margin-bottom: 28px;
+}
+.copy .go {
+  background: var(--accent);
+  color: #111110;
+  gap: 55px;
+  clip-path: var(--cut);
+}
+.copy .go:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.art {
+  left: 48%;
+}
+.disc {
+  top: 48%;
+  left: 68%;
+  width: min(73vw, 112svh);
+  background:
+    repeating-radial-gradient(circle, #fff2 0 0.65px, transparent 1px 3.8px),
+    conic-gradient(
+      from 25deg,
+      #151514,
+      #454542 16%,
+      #121212 26%,
+      #111 43%,
+      #393937 61%,
+      #111 75%,
+      #252523
+    );
+  box-shadow:
+    inset 0 0 0 7px #141413,
+    0 0 0 1px #ffffff36;
+}
+.disc:before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 5px solid #1119;
+  box-shadow:
+    0 0 0 1px #fff2,
+    inset 0 0 0 1px #fff2;
+}
+.disc .label {
+  position: absolute;
+  inset: 31%;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--accent);
+  border: 8px solid #111;
+}
+.disc .label:after {
+  content: "";
+  position: absolute;
+  inset: 47%;
+  background: var(--paper);
+  border: 2px solid #111;
+  border-radius: 100%;
+}
+.disc .label svg {
+  width: 27%;
+  height: 28%;
+  margin-top: 13%;
+  stroke: #101010;
+  transform: rotate(-13deg);
+}
+.shot {
+  width: 62vw;
+  left: 2%;
+  top: 57%;
+  transform: rotate(-8deg);
+  border-radius: 0;
+  box-shadow:
+    0 0 0 1px #ffffff45,
+    0 12px 40px #0006;
+}
+#workspace #collection {
+  font-family: var(--display);
+  letter-spacing: -0.04em;
+}
+#workspace .topline,
+.bar,
+.foot {
+  border-color: var(--stroke);
+}
+#studio .wave canvas {
+  border-radius: 0;
+}
+#studio .info {
+  background: #202020;
+}
+#studio .bar,
+#studio .foot {
+  background: #161615;
+}
+#studio .foot {
+  padding-bottom: calc(10px + var(--safe-bottom));
+}
+#studio,
+#workspace main {
+  min-height: calc(100svh - var(--safe-top) - 76px);
+}
+#workspace aside,
+.assistant {
+  padding-top: calc(12px + var(--safe-top));
+  padding-bottom: var(--safe-bottom);
+}
+#catalogue {
+  padding-bottom: calc(30px + var(--safe-bottom));
+}
+#modal:has(#referenceHub) {
+  max-height: calc(100svh - var(--safe-top) - var(--safe-bottom));
+}
+@media (max-width: 740px) {
+  header {
+    height: 64px;
+  }
+  #cover {
+    min-height: calc(100svh - 64px - var(--safe-top));
+  }
+  .copy {
+    padding: clamp(32px, 5svh, 58px) 6vw 0;
+  }
+  .copy h1 {
+    font-size: clamp(80px, 23vw, 126px);
+    margin-bottom: 22px;
+  }
+  .copy p {
+    font-size: 16px;
+    max-width: 24em;
+    margin-bottom: 20px;
+  }
+  .copy .go {
+    padding: 13px 20px;
+    gap: 40px;
+  }
+  .art {
+    position: relative;
+    left: 0;
+    min-height: 88vw;
+    margin-top: 12px;
+  }
+  .disc {
+    width: 111vw;
+    top: calc(55.5vw + 10px);
+    left: 62%;
+  }
+  .disc .label {
+    border-width: 5px;
+  }
+  .shot {
+    top: 63vw;
+    left: 6%;
+    width: 115vw;
+  }
+  #workspace main,
+  #studio {
+    min-height: calc(100svh - var(--safe-top) - 104px);
+  }
+  #workspace .assistant {
+    padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+  }
+  #workspace input:not([type="range"]),
+  #modal input,
+  #modal #referenceHub #url,
+  #modal textarea {
+    font-size: 16px;
+  }
+  #workspace .topline button,
+  #workspace #mobilebar button,
+  #studio .bar button {
+    min-height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .copy h1 {
+    font-size: 80px;
+    margin-bottom: 18px;
+  }
+  .copy {
+    padding-block: 24px;
+  }
+  .copy p {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+}
+
+.shot {clip-path:polygon(0 4%, 1.5% 0, 100% 0, 100% 100%, 1.5% 100%, 0 96%)}
