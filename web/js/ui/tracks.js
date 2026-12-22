@@ -24,6 +24,25 @@ function wave(c, t) {
   });
 }
 function render() {
+  const mixing = sessionId && !creating;
+  $("mixTools").hidden = !mixing;
+  $("simpleDesk").hidden = !simpleMix;
+  $("studio").classList.toggle("simple", simpleMix);
+  $("mixView").innerHTML =
+    icon(simpleMix ? "sliders-horizontal" : "list-music") +
+    (simpleMix ? "Abrir Studio" : "Pasar a simple");
+  $("clearJoins").hidden = simpleMix || !tracks.some((t) => t.enter?.seconds || t.exit?.seconds);
+  if (simpleMix) {
+    const groups = songs();
+    linkSongs(groups);
+    pos = Math.min(pos, duration());
+    $("empty").hidden = $("tracks").hidden = true;
+    $("tracks").replaceChildren();
+
+    drawSimple(groups);
+    return;
+  }
+  $("songQueue").replaceChildren();
   $("empty").hidden = !!tracks.length;
   $("tracks").hidden = !tracks.length;
   let el = $("tracks"),
@@ -91,7 +110,7 @@ function render() {
 function editTrack(t) {
   modal(
     t.name,
-    '<label>Inicio en segundos<input id="offset" type="number" min="0" max="600" step=".1"></label><label>Semitonos<input type="number" min="-12" max="12" id="pitch"></label><label>Filtro y compresión vocal<input type="checkbox" id="fx" ' +
+    '<label>Inicio en segundos<input id="offset" type="number" min="0" max="86400" step=".1"></label><label>Semitonos<input type="number" min="-12" max="12" id="pitch"></label><label>Filtro y compresión vocal<input type="checkbox" id="fx" ' +
       (t.fx ? "checked" : "") +
       '></label><button id="match" class="line">' +
       icon("music") +
@@ -113,7 +132,7 @@ function editTrack(t) {
   };
   $("save").onclick = () => {
     stop();
-    t.offset = clamp(+$("offset").value, 0, 600);
+    t.offset = clamp(+$("offset").value, 0, 86400);
     t.pitch = clamp(+$("pitch").value, -12, 12);
     t.fx = $("fx").checked;
     t.audio = shifted(t.base || t.original, t.pitch);

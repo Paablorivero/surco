@@ -21,12 +21,13 @@ El [proyecto para iOS](mobile/README.md) permite compilar una versión con Capac
 
 ## Tu primera sesión
 
-Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar demo**. Reproduce la base, silencia el bajo y vuelve a activarlo. Mueve el control de volumen de las teclas para escuchar cómo cambia el equilibrio.
+Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Mezcla simple → Probar demo**. Escucha el cambio entre dos canciones, pulsa **Automática** y prueba un fundido suave o un corte. Las flechas cambian el orden. La demo de **Mezcla Studio** permite trabajar por separado con ritmo, teclas y bajo.
 
 | En el modo… | Prueba esto | Resultado |
 | --- | --- | --- |
-| **Mezcla** | Importa una canción y pulsa **Separar en pistas**. | Demucs genera voces, bajo, batería y otros instrumentos. La pista original queda silenciada para que puedas comparar. |
-| **Mezcla** | Abre **Asistente IA**, selecciona **Reglas locales** y escribe «Una tras otra». | Las pistas se colocan en secuencia según su duración. |
+| **Mezcla simple** | Añade dos canciones, selecciona el cambio y pulsa **Escuchar cambio**. | Previsualiza el cruce y conserva el resultado al exportar. |
+| **Mezcla Studio** | Importa una canción y pulsa **Separar en pistas**. | Demucs genera voces, bajo, batería y otros instrumentos. La pista original queda silenciada para que puedas comparar. |
+| **Mezcla Studio** | Abre **Asistente IA**, selecciona **Reglas locales** y escribe «Una tras otra». | Las pistas se colocan en secuencia según su duración. |
 | **Creación** | Abre **Nueva sesión** y escribe «Lo-fi a 80 BPM» en el **Secuenciador**. | Obtienes una base de ocho compases que puedes editar por pistas. |
 | **Creación** | Pulsa **Añadir voz** y abre los tres puntos de la pista. | Puedes ajustar el inicio, estimar el tono a partir de otra pista y cambiarlo en semitonos. |
 

@@ -105,6 +105,7 @@ function splitMenu(selected) {
     run(async () => {
       stop();
       const results = await isolate(t.audio, keys.slice(2));
+      t.songId ||= uid();
       const added = results.map((audio, i) => ({
         name: parts[i + 2] + " / " + t.name,
         original: audio,
@@ -117,6 +118,11 @@ function splitMenu(selected) {
         part: 0,
         fx: t.fx,
         stem: i + 2,
+        songId: t.songId,
+        enter: t.enter,
+        exit: t.exit,
+        join: t.join,
+        seconds: t.seconds,
       }));
       t.mute = true;
       tracks.splice(tracks.indexOf(t) + 1, 0, ...added);

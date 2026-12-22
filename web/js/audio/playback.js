@@ -7,6 +7,7 @@ function graph(c, p) {
   lim.knee.value = 5;
   master.connect(lim).connect(c.destination);
   let list = [];
+  const now = c.currentTime;
   for (let t of tracks) {
     let s = c.createBufferSource(),
       g = c.createGain();
@@ -21,14 +22,19 @@ function graph(c, p) {
       comp.ratio.value = 3;
       s.connect(hp).connect(comp).connect(g);
     } else s.connect(g);
-    g.connect(master);
+    transitionBus(c, g, t, p, now).connect(master);
     if (p - t.offset < t.audio.duration)
-      s.start(c.currentTime + Math.max(0, t.offset - p), Math.max(0, p - t.offset));
+      s.start(now + Math.max(0, t.offset - p), Math.max(0, p - t.offset));
     list.push({ s, g });
   }
   return [list, master];
 }
 function stop() {
+  previewEnd = null;
+  document.querySelectorAll(".hear[data-listening]").forEach((b) => {
+    delete b.dataset.listening;
+    b.lastChild.textContent = "Escuchar cambio";
+  });
   if (start !== null) {
     pos = clamp(ctx.currentTime - start, 0, duration());
     nodes.forEach((n) => {
@@ -47,6 +53,17 @@ function play() {
   if (pos >= duration()) pos = 0;
   start = ctx.currentTime - pos;
   [nodes, bus] = graph(ctx, pos);
+  if (previewEnd !== null) {
+    for (const node of nodes) {
+      try {
+        node.s.stop(start + previewEnd);
+      } catch {}
+    }
+  }
+  if (previewEnd !== null)
+    document
+      .querySelectorAll(".hear[data-listening]")
+      .forEach((b) => (b.lastChild.textContent = "Detener"));
   playIcon();
 }
 function playIcon() {
@@ -69,7 +86,8 @@ let lastTime = "";
 function tick() {
   if (start !== null) {
     pos = ctx.currentTime - start;
-    if (pos >= duration()) {
+    if (previewEnd !== null && pos >= previewEnd) stop();
+    else if (pos >= duration()) {
       stop();
       pos = 0;
       if (loop) play();
@@ -82,5 +100,6 @@ function tick() {
   }
   let r = document.querySelector(".ruler");
   if (r) $("cursor").style.left = r.offsetLeft + (r.offsetWidth * pos) / duration() + "px";
+  simpleTimeline();
   requestAnimationFrame(tick);
 }

@@ -18,13 +18,14 @@ function reset() {
   pos = 0;
 }
 function importFiles(files, v) {
+  if (simpleMix && v) applyMixView(false);
   return run(async () => {
     stop();
     for (let f of files) {
       msg("Leyendo " + f.name);
       let a = await ctx.decodeAudioData(await f.arrayBuffer());
       if (demo && !v) {
-        let voices = tracks.filter((t) => t.voice);
+        let voices = tracks.filter((t) => t.voice && !t.stem);
         reset();
         tracks = voices;
       }

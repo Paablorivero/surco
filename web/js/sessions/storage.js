@@ -34,6 +34,7 @@ async function persist() {
       ...projectInfo,
       id: sessionId,
       createdMode: creating,
+      simpleMix,
       title: $("title").textContent.trim() || "Sin título",
       time: Date.now(),
       master: $("master").value,

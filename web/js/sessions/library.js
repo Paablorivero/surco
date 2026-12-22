@@ -104,7 +104,12 @@ function drawLibrary() {
       icon("arrow-up-right");
     open.querySelector(".trackTitle").textContent = record.title;
     open.querySelector(".metadata").textContent =
-      [record.genre, record.bpm && record.bpm + " BPM", record.folder]
+      [
+        !record.createdMode && (record.simpleMix ? "Simple" : "Studio"),
+        record.genre,
+        record.bpm && record.bpm + " BPM",
+        record.folder,
+      ]
         .filter(Boolean)
         .join(" / ") || "Sin clasificar";
     open.querySelector("small").textContent =

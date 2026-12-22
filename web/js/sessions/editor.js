@@ -39,13 +39,14 @@ async function restore(record) {
         base = item.base ? await decode(item.base) : original;
       const pitch = sessionNumber(item.pitch, -12, 12, 0);
       next.push({
+        ...restoreMix(item),
         original,
         base,
         pitch,
         audio: shifted(base, pitch),
         name: typeof item.name === "string" ? item.name : "Pista",
         vol: sessionNumber(item.vol, 0, 150, 80),
-        offset: sessionNumber(item.offset, 0, 600, 0),
+        offset: sessionNumber(item.offset, 0, 86400, 0),
         part: Number.isInteger(item.part) && parts[item.part] ? item.part : 0,
         mute: item.mute === true,
         voice: item.voice === true,
@@ -54,6 +55,7 @@ async function restore(record) {
     }
     reset();
     projectInfo = infoFor(record);
+    simpleMix = !record.createdMode && record.simpleMix === true;
     tracks = next;
     sessionId = record.id;
     demo = record.demo;
@@ -84,6 +86,8 @@ async function library(v) {
   if (category !== v) selectedFolder = null;
   category = v;
   sessionId = null;
+  simpleMix = false;
+  expandedJoin = null;
   reset();
   render();
   $("mix").classList.toggle("active", !v);
@@ -94,6 +98,7 @@ async function library(v) {
   $("modeIntro").textContent = v
     ? "Construye una base y añade tu voz por capas."
     : "Separa voces e instrumentos y mezcla tus pistas.";
+  if (!v) chooseMix(preferredSimple);
   $("quickStart").hidden = true;
   $("collection").textContent = v ? "Creación" : "Mezcla";
   $("catalogNote").textContent = "Las sesiones se guardan en este navegador.";
@@ -121,6 +126,8 @@ async function newProject(v, sample = false, beat = "") {
   projectInfo = { number, genre: "", bpm: "", folder: "" };
   if (selectedFolder && view !== "all") projectInfo[view] = selectedFolder;
   if (sample) projectInfo.bpm = "96";
+  simpleMix = !v && (sessionId ? simpleMix : preferredSimple);
+  expandedJoin = null;
   reset();
   sessionId = uid();
   mode(v);
@@ -135,7 +142,8 @@ async function newProject(v, sample = false, beat = "") {
     historyLines = [beat, "Surco / Base de 8 compases"];
     conversation();
   } else if (sample) {
-    compose("sesion 96 bpm");
+    if (simpleMix) demoSongs();
+    else compose("sesion 96 bpm");
     demo = true;
   }
   openEditor();

@@ -2,7 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://www.youtube.com; media-src 'self' blob:; worker-src 'self'; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://www.youtube.com; media-src 'self' blob:; worker-src 'self'; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="manifest" href="manifest.webmanifest?v=2" />
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
@@ -26,6 +29,7 @@
     <link rel="stylesheet" href="styles/dialogs.css" />
     <link rel="stylesheet" href="styles/responsive.css" />
     <link rel="stylesheet" href="styles/motion.css" />
+    <link rel="stylesheet" href="styles/simple.css" />
   </head>
   <body class="landing">
     <header>
@@ -88,7 +92,8 @@
         <p>Separa voces e instrumentos, crea tus propias bases y exporta la mezcla en MP3 o WAV.</p>
         <a class="go" href="#estudio">
           Comenzar
-          <i data-lucide="arrow-right"></i> </a>
+          <i data-lucide="arrow-right"></i>
+        </a>
         <button id="discover">Descubrir<i data-lucide="arrow-down"></i></button>
       </div>
     </div>
@@ -274,6 +279,10 @@
       <section id="catalogue">
         <div class="libraryHeading">
           <h1 id="collection"></h1>
+          <div id="mixChoice" role="group" aria-label="Tipo de mezcla nueva">
+            <button id="pickSimple"><i data-lucide="list-music"></i>Mezcla simple</button>
+            <button id="pickStudio"><i data-lucide="sliders-horizontal"></i>Mezcla Studio</button>
+          </div>
           <p id="modeIntro"></p>
           <div class="projectActions">
             <button id="newSession" aria-label="Nueva sesión">
@@ -396,6 +405,28 @@
               <input id="master" aria-label="Volumen general" type="range" value="85" />
             </div>
           </div>
+          <div id="mixTools" hidden>
+            <button id="mixView"></button><button id="clearJoins" hidden>Quitar fundidos</button>
+          </div>
+          <section id="simpleDesk" hidden>
+            <input
+              id="simpleSeek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Posición en la mezcla"
+            />
+            <div class="simpleBody">
+              <div class="queueHead">
+                <h2>Mezcla simple</h2>
+                <span id="queueCount"></span>
+              </div>
+              <p id="simpleHint"></p>
+              <div id="songQueue"></div>
+              <button id="addSongs"><i data-lucide="plus"></i>Añadir canciones</button>
+            </div>
+          </section>
           <div id="tracks"></div>
           <div id="empty">
             <button id="drop">Importar audio<i data-lucide="plus"></i></button>
@@ -467,6 +498,8 @@
     <script src="js/sessions/storage.js"></script>
     <script src="js/sessions/editor.js"></script>
     <script src="js/ui/ios.js"></script>
+    <script src="js/audio/transitions.js"></script>
+    <script src="js/ui/simple.js"></script>
     <script src="js/main.js"></script>
     <script src="js/ui/motion.js"></script>
   </body>

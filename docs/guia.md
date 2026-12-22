@@ -1,5 +1,23 @@
 # Surco · primera versión
 
+## Dos formas de mezclar
+
+En **Mezcla** elige el tipo antes de crear una sesión, importar desde la biblioteca o probar la demo. Cada sesión guardada recuerda su vista. Las mezclas antiguas se abren en Studio.
+
+**Simple** organiza canciones en secuencia. Sube o baja cada canción con las flechas. Toca su número para reproducirla desde el inicio o la onda para ir a un punto. El botón **Pistas** permite elegir qué se escucha, ajustar el volumen y separar la canción con Demucs. Las partes separadas viajan juntas al reordenar.
+
+Pulsa el nombre del cambio entre canciones para editarlo. **Escuchar cambio** incluye hasta tres segundos antes y después. Los ajustes se aplican al momento. Usa **Guardar** para conservar la sesión.
+
+- **Automática** solapa el 20 % del tema más corto, hasta ocho segundos, con un fundido de potencia constante. No sincroniza BPM ni tonalidad.
+- **Suave** baja una canción y sube la otra de forma lineal.
+- **Filtro** atenúa los agudos de la canción saliente y deja entrar los graves de la siguiente poco a poco.
+- **Superponer** conserva ambos volúmenes durante el cruce.
+- **Corte** reproduce los temas seguidos, sin solape.
+
+Los tres cruces manuales permiten hasta 30 segundos, limitados por el audio disponible. Cada cambio acompaña a la canción que sale. La línea del gráfico representa el volumen durante el cambio.
+
+**Abrir Studio** conserva los tiempos y fundidos y da acceso a la línea temporal, la edición de cada pista y el asistente. Al volver a Simple, Surco pide confirmación si necesita sustituir los tiempos ajustados manualmente. Exportar usa la misma mezcla que la reproducción.
+
 ## En este ordenador
 
 Con Node.js 22 o superior, abre Abrir.cmd en Windows. También puedes ejecutar `node server/index.cjs --ia` desde esta carpeta y visitar http://127.0.0.1:4267 en Chrome o Edge. Mantén la consola abierta mientras trabajas. No hace falta instalar paquetes. No abras index.html directamente.

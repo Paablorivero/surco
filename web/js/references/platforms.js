@@ -161,7 +161,7 @@ function downloadYoutube(r, library) {
       result.replaceChildren("Pista importada. Si no empezó la descarga, usa este enlace. ", link);
       link.click();
       if (demo) {
-        const voices = tracks.filter((t) => t.voice);
+        const voices = tracks.filter((t) => t.voice && !t.stem);
         reset();
         tracks = voices;
       }
