@@ -48,12 +48,6 @@
   }
 }
 
-#workspace #mobilebar #createTab.active {
-  box-shadow: inset 0 -3px #ad87ff;
-}
-#workspace #mobilebar #createTab.active svg {
-  color: #9464f0;
-}
 #studio #cursor {
   z-index: 1;
 }

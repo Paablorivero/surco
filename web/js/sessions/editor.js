@@ -16,6 +16,7 @@ function panel(show) {
 function openEditor() {
   paintFader(document.getElementById("master"));
   page.classList.add("editing");
+  putPref(creating ? "lastCreation" : "lastMix", sessionId);
   drawer(false);
   panel(creating && innerWidth > 1050);
   $("modal").close();
@@ -95,14 +96,13 @@ async function library(v) {
   $("mixTab").classList.toggle("active", !v);
   $("createTab").classList.toggle("active", v);
   $("catalogue").dataset.mode = v ? "create" : "mix";
-  $("modeIntro").textContent = v
-    ? "Construye una base y añade tu voz por capas."
-    : "Separa voces e instrumentos y mezcla tus pistas.";
-  if (!v) chooseMix(preferredSimple);
+  $("mixTab").setAttribute("aria-pressed", !v);
+  $("createTab").setAttribute("aria-pressed", v);
   $("quickStart").hidden = true;
-  $("collection").textContent = v ? "Creación" : "Mezcla";
+  $("edition").textContent = "SURCO";
   $("catalogNote").textContent = "Las sesiones se guardan en este navegador.";
-  const list = $("sessions");
+  $("recordTable").hidden = true;
+  const list = $("recordRows");
   list.replaceChildren();
   try {
     let db = await database;
@@ -111,7 +111,33 @@ async function library(v) {
     $("catalogNote").textContent = "Almacenamiento no disponible en este navegador.";
   }
 }
-async function newProject(v, sample = false, beat = "") {
+function startSession(v, sample = false, files = []) {
+  if (busy || saving) return;
+  if (v) return newProject(true, sample);
+  modal(
+    sample ? "¿Qué demo quieres probar?" : "¿Cómo quieres mezclar?",
+    '<div id="mixChoice"><button id="pickSimple">' +
+      icon("list-music") +
+      "<span>Mezcla simple<small>Ordena canciones y ajusta los cambios entre ellas.</small></span>" +
+      icon("arrow-up-right") +
+      '</button><button id="pickStudio">' +
+      icon("sliders-horizontal") +
+      "<span>Mezcla Studio<small>Superpón pistas y controla tiempos, tono y volumen.</small></span>" +
+      icon("arrow-up-right") +
+      "</button></div>",
+  );
+  icons();
+  const select = async (simple) => {
+    $("modal").close();
+    if (!(await newProject(false, sample, "", simple)) || !files.length) return;
+    await importFiles(files, false);
+    if (tracks.length) await persist();
+  };
+  $("pickSimple").onclick = () => select(true);
+  $("pickStudio").onclick = () => select(false);
+  $("pickSimple").focus();
+}
+async function newProject(v, sample = false, beat = "", simple = false) {
   if (busy || saving) return;
   if (sessionId && !(await persist())) return;
   busy = true;
@@ -126,7 +152,7 @@ async function newProject(v, sample = false, beat = "") {
   projectInfo = { number, genre: "", bpm: "", folder: "" };
   if (selectedFolder && view !== "all") projectInfo[view] = selectedFolder;
   if (sample) projectInfo.bpm = "96";
-  simpleMix = !v && (sessionId ? simpleMix : preferredSimple);
+  simpleMix = !v && simple;
   expandedJoin = null;
   reset();
   sessionId = uid();
@@ -148,6 +174,7 @@ async function newProject(v, sample = false, beat = "") {
   }
   openEditor();
   await persist();
+  return true;
 }
 
 $("edit").onclick = () => {

@@ -344,9 +344,7 @@ body:not(.night) .copy h1 span {
     bottom / 48px 12px no-repeat;
   margin: 12px;
 }
-#workspace #catalogue[data-mode="create"] {
-  --accent: #ae8afd;
-}
+
 #workspace #views button {
   letter-spacing: 0.05em;
 }
@@ -359,15 +357,6 @@ body:not(.night) .copy h1 span {
 }
 #workspace #makeFolder:hover {
   background: var(--soft);
-}
-#sessions .openRecord .trackTitle {
-  letter-spacing: -0.025em;
-}
-#sessions .sessionRow:hover {
-  background: var(--surface);
-}
-#sessions .openRecord:hover {
-  background: transparent;
 }
 #workspace #quickStart .dropStart {
   border: 0;

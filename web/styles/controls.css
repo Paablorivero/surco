@@ -130,7 +130,6 @@ aside nav button {
     #clear,
     #organize,
     .fileRecord,
-    #menu,
     #hamburger,
     #edit,
     #fold,
@@ -173,18 +172,6 @@ aside nav button {
   background: var(--soft);
   color: var(--ink);
   border-radius: 0;
-}
-#sessions .openRecord:hover {
-  background: var(--hover);
-}
-#sessions .openRecord:hover svg {
-  transform: translate(2px, -2px);
-  color: var(--accent);
-}
-#sessions .fileRecord {
-  padding: 10px;
-  height: 44px;
-  width: 44px;
 }
 #studio button {
   transition:

@@ -2,7 +2,7 @@
 
 ## Dos formas de mezclar
 
-En **Mezcla** elige el tipo antes de crear una sesión, importar desde la biblioteca o probar la demo. Cada sesión guardada recuerda su vista. Las mezclas antiguas se abren en Studio.
+En **Mezcla**, pulsa **Nueva sesión** y elige **Mezcla simple** o **Mezcla Studio**. También puedes elegir el modo al importar desde la biblioteca o probar una demo. Cada sesión guardada recuerda su vista. Las mezclas antiguas se abren en Studio. La franja naranja indica la última sesión abierta con pistas. La forma de onda resume las pistas audibles al guardar. En sesiones anteriores muestra un fragmento de la primera pista disponible hasta que vuelvas a guardar.
 
 **Simple** organiza canciones en secuencia. Sube o baja cada canción con las flechas. Toca su número para reproducirla desde el inicio o la onda para ir a un punto. El botón **Pistas** permite elegir qué se escucha, ajustar el volumen y separar la canción con Demucs. Las partes separadas viajan juntas al reordenar.
 

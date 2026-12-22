@@ -19,18 +19,17 @@ $("store").onclick = persist;
 $("split").onclick = () => splitMenu();
 $("assistantToggle").onclick = () => panel(!page.classList.contains("ai-open"));
 $("closeAI").onclick = () => panel(false);
-$("clear").onclick = () => newProject(creating);
-$("newSession").onclick = () => newProject(category);
-$("demo").onclick = () => newProject(category, true);
+$("clear").onclick = () => startSession(creating);
+$("newSession").onclick = () => startSession(category);
+$("demo").onclick = () => startSession(category, true);
+$("libraryHelp").onclick = () => $("help").click();
 $("modeName").onclick = () => library(creating);
 for (const id of ["mix", "mixTab", "create", "createTab"])
   $(id).onclick = () => library(id.startsWith("create"));
-for (const id of ["menu", "hamburger"]) $(id).onclick = () => drawer(true);
+$("hamburger").onclick = () => drawer(true);
 $("fold").onclick = $("shade").onclick = () => drawer(false);
 for (let [id, label] of Object.entries({
-  menu: "Abrir menú",
   fold: "Cerrar menú",
-  send: "Nueva sesión",
 }))
   $(id).setAttribute("aria-label", label);
 for (let [a, b] of Object.entries({
@@ -39,7 +38,6 @@ for (let [a, b] of Object.entries({
   bounce: "export",
   drop: "add",
   import: "add",
-  send: "newSession",
 }))
   $(a).onclick = () => $(b).click();
 for (let b of document.querySelectorAll("aside nav button"))

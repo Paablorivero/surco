@@ -1,18 +1,4 @@
-let preferredSimple = getPref("simpleMix", true) !== false;
 let expandedJoin = null;
-function chooseMix(simple) {
-  preferredSimple = simple;
-  putPref("simpleMix", simple);
-  $("pickSimple").setAttribute("aria-pressed", simple);
-  $("pickStudio").setAttribute("aria-pressed", !simple);
-  if (!category)
-    $("modeIntro").textContent = simple
-      ? "Ordena tus canciones y escucha cómo se unen."
-      : "Mezcla por pistas y controla cada detalle.";
-}
-$("pickSimple").onclick = () => chooseMix(true);
-$("pickStudio").onclick = () => chooseMix(false);
-
 function applyMixView(simple) {
   stop();
   expandedJoin = null;
@@ -264,7 +250,7 @@ function transitionRow(groups, i) {
       const reading = document.createElement("span");
       reading.textContent = seconds(t.exit.seconds);
       range.oninput = () => {
-        if(start!==null)stop();
+        if (start !== null) stop();
         t.seconds = Number(range.value);
         linkSongs(groups);
         refresh();

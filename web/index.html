@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="styles/motion.css" />
     <link rel="stylesheet" href="styles/simple.css" />
     <link rel="stylesheet" href="styles/search.css" />
+    <link rel="stylesheet" href="styles/catalogue.css" />
   </head>
   <body class="landing">
     <header>
@@ -173,7 +174,6 @@
     </section>
     <div id="workspace">
       <div id="mobilebar">
-        <button id="menu" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
         <a href="#inicio">
           <div class="brand">
             <svg
@@ -208,8 +208,8 @@
           <i data-lucide="library"></i>
           <span>Referencias</span>
         </button>
+        <button id="libraryHelp" aria-label="Guía rápida"><i data-lucide="circle-help"></i></button>
         <button class="theme"></button>
-        <button id="send"><i data-lucide="plus"></i></button>
       </div>
       <div id="shade"></div>
       <aside>
@@ -279,12 +279,10 @@
 
       <section id="catalogue">
         <div class="libraryHeading">
-          <h1 id="collection"></h1>
-          <div id="mixChoice" role="group" aria-label="Tipo de mezcla nueva">
-            <button id="pickSimple"><i data-lucide="list-music"></i>Mezcla simple</button>
-            <button id="pickStudio"><i data-lucide="sliders-horizontal"></i>Mezcla Studio</button>
-          </div>
-          <p id="modeIntro"></p>
+          <div class="printPhoto" aria-hidden="true"><div class="grooves"></div></div>
+          <div class="inkSwipe" aria-hidden="true"></div>
+          <span class="edition" id="edition"></span>
+          <h1 id="collection">Sesiones</h1>
           <div class="projectActions">
             <button id="newSession" aria-label="Nueva sesión">
               <i data-lucide="plus"></i>
@@ -317,7 +315,21 @@
             <i data-lucide="x"></i>
           </button>
         </div>
-        <div id="sessions"></div>
+        <table id="recordTable" aria-label="Sesiones guardadas" hidden>
+          <thead>
+            <tr>
+              <th scope="col">N.º</th>
+              <th scope="col">Título</th>
+              <th scope="col" class="waveCell">Audio</th>
+              <th scope="col">Modo</th>
+              <th scope="col">BPM</th>
+              <th scope="col">Pistas</th>
+              <th scope="col">Fecha</th>
+              <th scope="col" aria-label="Organizar"></th>
+            </tr>
+          </thead>
+          <tbody id="recordRows"></tbody>
+        </table>
         <div id="quickStart" hidden></div>
         <p id="catalogNote"></p>
       </section>
@@ -493,6 +505,7 @@
     <script src="js/audio/export.js"></script>
     <script src="js/ui/theme.js"></script>
     <script src="js/references/platforms.js"></script>
+    <script src="js/sessions/records.js"></script>
     <script src="js/sessions/library.js"></script>
     <script src="js/references/search.js"></script>
     <script src="js/references/library.js"></script>

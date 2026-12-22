@@ -523,28 +523,8 @@ body:not(.landing) #tour {
     transform: rotate(-7deg) scale(1.05);
   }
   .editing #studio,
-  .libraryHeading,
-  #quickStart,
-  .sessionRow {
+  #quickStart {
     animation: surfacing 0.28s ease-out;
-  }
-  #catalogue[data-mode="mix"] .libraryHeading:before {
-    animation: mixArt 0.45s ease-out;
-  }
-  #catalogue[data-mode="create"] .libraryHeading:before {
-    animation: createArt 0.45s ease-out;
-  }
-  @keyframes mixArt {
-    from {
-      opacity: 0.35;
-      transform: translateX(2%);
-    }
-  }
-  @keyframes createArt {
-    from {
-      opacity: 0.35;
-      transform: translateX(-2%);
-    }
   }
   #workspace #views button {
     transition:

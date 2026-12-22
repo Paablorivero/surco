@@ -35,6 +35,7 @@ async function persist() {
       id: sessionId,
       createdMode: creating,
       simpleMix,
+      peaks: sessionPeaks(tracks),
       title: $("title").textContent.trim() || "Sin título",
       time: Date.now(),
       master: $("master").value,

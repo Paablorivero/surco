@@ -21,7 +21,7 @@ El [proyecto para iOS](mobile/README.md) permite compilar una versión con Capac
 
 ## Tu primera sesión
 
-Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Mezcla simple → Probar demo**. Escucha el cambio entre dos canciones, pulsa **Automática** y prueba un fundido suave o un corte. Las flechas cambian el orden. La demo de **Mezcla Studio** permite trabajar por separado con ritmo, teclas y bajo.
+Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar demo → Mezcla simple**. Escucha el cambio entre dos canciones, pulsa **Automática** y prueba un fundido suave o un corte. Las flechas cambian el orden. La demo de **Mezcla Studio** permite trabajar por separado con ritmo, teclas y bajo.
 
 | En el modo… | Prueba esto | Resultado |
 | --- | --- | --- |

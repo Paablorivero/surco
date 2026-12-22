@@ -61,7 +61,7 @@ function drawLibrary() {
   for (let button of $("views").children)
     button.setAttribute("aria-pressed", button.dataset.view === view);
   const area = $("folders"),
-    list = $("sessions");
+    list = $("recordRows");
   area.replaceChildren();
   list.replaceChildren();
   if (view !== "all") {
@@ -94,42 +94,7 @@ function drawLibrary() {
     visible.length +
     (visible.length === 1 ? " sesión" : " sesiones");
   $("unfilter").hidden = selectedFolder === null;
-  for (let record of visible) {
-    const row = document.createElement("div");
-    row.className = "sessionRow";
-    const open = document.createElement("button");
-    open.className = "openRecord";
-    open.innerHTML =
-      '<span class="trackTitle"></span><span class="metadata"></span><small></small>' +
-      icon("arrow-up-right");
-    open.querySelector(".trackTitle").textContent = record.title;
-    open.querySelector(".metadata").textContent =
-      [
-        !record.createdMode && (record.simpleMix ? "Simple" : "Studio"),
-        record.genre,
-        record.bpm && record.bpm + " BPM",
-        record.folder,
-      ]
-        .filter(Boolean)
-        .join(" / ") || "Sin clasificar";
-    open.querySelector("small").textContent =
-      record.tracks.length +
-      " pistas · " +
-      new Date(record.time).toLocaleDateString("es", { day: "numeric", month: "short" });
-    open.onclick = () => restore(record);
-    const edit = document.createElement("button");
-    edit.className = "fileRecord";
-    edit.title = "Organizar " + record.title;
-    edit.setAttribute("aria-label", edit.title);
-    edit.innerHTML = icon("folder-cog");
-    edit.onclick = () => organizer(record);
-    const sleeve = document.createElement("div");
-    sleeve.className = "sleeve";
-    sleeve.setAttribute("aria-hidden", "true");
-    sleeve.style.setProperty("--press", ((record.number || 1) % 4) * 70 + "deg");
-    row.append(sleeve, open, edit);
-    list.append(row);
-  }
+  drawRecords(list, visible);
   drawQuickStart(visible.length === 0);
   icons();
 }
@@ -299,9 +264,7 @@ async function startWithFiles(files) {
     $("catalogNote").textContent = "Elige un archivo de audio compatible.";
     return;
   }
-  await newProject(false);
-  await importFiles(audio, false);
-  if (tracks.length) await persist();
+  startSession(false, false, audio);
 }
 $("startFiles").onchange = (event) => {
   const files = [...event.target.files];
