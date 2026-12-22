@@ -1,0 +1,593 @@
+/* Portada */
+body:not(.landing) #tour {
+  display: none;
+}
+#discover,
+.tourTop a,
+.tourSteps button,
+.story a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 17px/1.1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+#discover {
+  margin-left: 20px;
+  padding: 14px 0;
+  color: var(--ink);
+  background: none;
+  vertical-align: middle;
+}
+#discover svg,
+.tourTop a svg {
+  color: var(--contrast);
+}
+.copy .go {
+  vertical-align: middle;
+}
+#tour {
+  border-top: 1px solid var(--stroke);
+  background: var(--paper);
+}
+.tourStage {
+  padding: clamp(20px, 5svh, 64px) 6vw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 3svh;
+}
+.tourTop,
+.tourTop > span,
+.tourSteps {
+  display: flex;
+  align-items: center;
+}
+.tourTop {
+  justify-content: space-between;
+}
+.tourTop > span,
+.scene small,
+.machine,
+.jacket span {
+  font: 700 12px/1.25 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tourTop > span i {
+  width: 24px;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 9px);
+  transform: skew(-18deg);
+  margin: 0 12px;
+}
+.tourTop a {
+  min-height: 44px;
+}
+.scene {
+  --dye: #ff6335;
+  --print: #c33b10;
+  --photo: url(../assets/images/mezcla.png);
+  display: grid;
+  grid-template-columns: 46% 52%;
+  gap: 2%;
+  align-items: center;
+  padding: 5vh 0;
+}
+.scene.beats {
+  --dye: #c1a2ff;
+  --print: #7341c0;
+  --photo: url(../assets/images/creacion.png);
+}
+.scene.levelsDemo {
+  --dye: #76dfbc;
+  --print: #137459;
+}
+.night .scene {
+  --print: var(--dye);
+}
+.story small {
+  color: var(--muted);
+}
+.story h2 {
+  margin: 22px 0;
+  font: italic 700 min(6.7vw, 12svh)/0.92 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+.story h2 em {
+  color: var(--print);
+}
+.story p {
+  max-width: 34ch;
+  margin: 0;
+  font: 400 clamp(16px, 1.3vw, 22px)/1.5 Arial;
+  color: var(--muted);
+}
+.story a {
+  background: var(--accent);
+  color: #171614;
+  padding: 15px 22px;
+  gap: 48px;
+  clip-path: var(--cut);
+  margin-top: 24px;
+  font-size: 20px;
+}
+.story a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  height: min(41vw, 59svh);
+  background: #131312;
+  color: #fff;
+}
+.visual:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--photo) 88% 50% / cover;
+  opacity: 0.8;
+}
+.visual:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #08080888, transparent);
+}
+.machine {
+  background: #121211;
+  color: #f4f1e9;
+  padding: 5%;
+  width: 82%;
+  transform: rotate(calc(-6deg + var(--turn, 0deg)));
+  box-shadow: 0 18px 36px #0006;
+  border: 1px solid #ffffff36;
+  font-size: clamp(9px, 1vw, 17px);
+}
+.channels {
+  position: relative;
+}
+.channels > div {
+  display: flex;
+  align-items: center;
+  color: var(--tone);
+  height: clamp(32px, 5.25vw, 8svh);
+  border-top: 1px solid #ffffff21;
+}
+.channels span {
+  width: 23%;
+}
+.channels svg {
+  width: 77%;
+  height: 84%;
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+}
+.channels:after {
+  position: absolute;
+  content: "";
+  top: 10%;
+  bottom: 10%;
+  left: calc(25% + var(--head, 45%) * 0.69);
+  width: 1px;
+  background: white;
+}
+.pattern {
+  transform: rotate(calc(5deg + var(--turn, 0deg)));
+}
+.readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6%;
+  color: #c1a2ff;
+}
+.readout span {
+  font: italic 700 clamp(20px, 3vw, 54px)/1 var(--display);
+  color: #fff;
+}
+.pads {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: clamp(2px, 0.3vw, 7px);
+}
+.pads i {
+  aspect-ratio: 0.63;
+  background: #363633;
+}
+.pads:after {
+  content: "";
+  position: absolute;
+  width: 6.25%;
+  left: calc(var(--step, 5) * 6.25%);
+  inset-block: -4%;
+  background: #fff5;
+  border-top: 4px solid white;
+}
+.levelsDemo .visual:before {
+  filter: grayscale(1);
+  opacity: 0.57;
+}
+.levelsDemo .visual {
+  background: repeating-linear-gradient(115deg, #121212 0 14%, #409877 14% 20%);
+}
+.consoleDemo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 5% 2%;
+  width: 76%;
+}
+.consoleDemo > div {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  color: var(--tone);
+  border-right: 1px solid #ffffff30;
+}
+.consoleDemo > div:last-child {
+  border: 0;
+}
+.consoleDemo > div > div {
+  position: relative;
+  width: 55%;
+  height: min(18vw, 32svh);
+  background: repeating-linear-gradient(0deg, #fff5 0 1px, transparent 1px 10%) left/20% 100%
+    no-repeat;
+}
+.consoleDemo > div > div:before {
+  content: "";
+  position: absolute;
+  inset: 0 46%;
+  background: linear-gradient(to top, currentColor var(--gain, 55%), #343434 0);
+}
+.consoleDemo i {
+  position: absolute;
+  bottom: var(--gain, 55%);
+  left: 20%;
+  width: 60%;
+  height: 15%;
+  transform: translateY(50%);
+  background: linear-gradient(currentColor 47%, #111 47% 54%, currentColor 54%);
+  box-shadow: 0 3px 4px #0009;
+}
+.release .visual {
+  background: #272623;
+}
+.release .visual:before {
+  opacity: 0.15;
+  filter: grayscale(1);
+}
+.pressing {
+  width: 50%;
+  aspect-ratio: 1;
+  position: relative;
+  transform: translateX(-27%) rotate(-8deg);
+}
+.vinyl,
+.jacket {
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 12px 25px #0007;
+}
+.vinyl {
+  border-radius: 50%;
+  transform: translateX(var(--out, 68%)) rotate(var(--spin, 0deg));
+  background:
+    radial-gradient(circle, #111 1%, #ff602b 1.5% 24%, transparent 24.5%),
+    repeating-radial-gradient(circle, #ffffff1a 0 1px, transparent 1px 3px),
+    conic-gradient(#101010, #555, #111 34%, #141414 65%, #555, #111);
+}
+.jacket {
+  background:
+    linear-gradient(#0003, #0004),
+    url(../assets/images/mezcla.png) 88% center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6%;
+  color: white;
+  font: 1000 min(6.5vw, 10svh)/1 Arial;
+  letter-spacing: -0.08em;
+}
+.jacket span {
+  background: var(--accent);
+  color: black;
+  padding: 5px;
+  width: fit-content;
+}
+.tourSteps {
+  display: none;
+  gap: 2vw;
+}
+.tourSteps button {
+  border-radius: 0;
+  position: relative;
+  flex: 1;
+  background: none;
+  color: var(--muted);
+  justify-content: flex-start;
+  border-top: 3px solid var(--stroke);
+  padding: 14px 0;
+  min-height: 46px;
+}
+.tourSteps button:before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--fill, 0));
+}
+.tourSteps button:is(:hover, [aria-current]) {
+  color: var(--ink);
+}
+.tourSteps button[aria-current]:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--contrast);
+  transform: skew(-15deg);
+}
+@media (max-width: 900px) {
+  #discover {
+    margin-left: 10px;
+    font-size: 15px;
+    gap: 5px;
+  }
+  .copy .go {
+    gap: 20px;
+  }
+}
+@media (max-width: 740px) {
+  .tourStage {
+    padding: 3svh 6vw;
+    gap: 2svh;
+  }
+  .tourTop > span,
+  .scene small {
+    font-size: 10px;
+  }
+  .tourTop > span i {
+    margin: 0 7px;
+    width: 15px;
+  }
+  .tourTop a,
+  .tourSteps button {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .scene {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 3svh;
+  }
+  .story h2 {
+    font-size: clamp(39px, min(13.5vw, 8svh), 76px);
+    margin: 12px 0;
+  }
+  .story p {
+    font-size: 15px;
+    max-width: 42ch;
+  }
+  .story a {
+    margin-top: 14px;
+    padding: 10px 18px;
+    font-size: 17px;
+  }
+  .visual {
+    height: min(68vw, 34svh);
+  }
+  .machine {
+    width: min(82%, 52svh);
+    font-size: clamp(8px, 2.4vw, 12px);
+    padding: 3%;
+  }
+  .channels > div {
+    height: min(10vw, 6svh);
+  }
+  .consoleDemo > div > div {
+    height: min(32vw, 20svh);
+  }
+  .pressing {
+    width: min(49%, 27svh);
+  }
+  .jacket {
+    font-size: min(11vw, 7svh);
+  }
+}
+@media (max-width: 375px) {
+  #discover {
+    font-size: 13px;
+    margin-left: 6px;
+  }
+  .copy .go {
+    padding-inline: 13px;
+    gap: 14px;
+  }
+  .tourSteps button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .tourTop a {
+    font-size: 13px;
+  }
+}
+/* Las pantallas bajas y la preferencia de movimiento reducido usan lectura continua. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 670px),
+  (prefers-reduced-motion: no-preference) and (min-width: 741px) and (min-height: 520px) {
+  #tour {
+    height: 365svh;
+  }
+  .tourStage {
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    padding-top: max(3svh, var(--safe-top));
+    padding-bottom: max(3svh, var(--safe-bottom));
+  }
+  .tourSteps {
+    display: flex;
+  }
+  .tourScenes {
+    position: relative;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    padding: 0;
+    transition:
+      opacity 0.24s,
+      visibility 0.24s;
+  }
+  .scene.current {
+    opacity: 1;
+    visibility: visible;
+  }
+  .story,
+  .visual {
+    transition: transform 0.48s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .scene:not(.current) .story {
+    transform: translateY(24px);
+  }
+  .scene:not(.current) .visual {
+    transform: scale(0.94) rotate(2deg);
+  }
+  .disc {
+    transform: translate(-50%, -50%) rotate(var(--spin, 0deg));
+  }
+  .shot {
+    translate: 0 var(--lift, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes surfacing {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+  @keyframes cueing {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-42deg);
+    }
+  }
+  .landing .copy > * {
+    animation: surfacing 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .landing .copy p {
+    animation-delay: 0.09s;
+  }
+  .landing .copy a,
+  .landing #discover {
+    animation-delay: 0.16s;
+  }
+  .landing .disc {
+    animation: cueing 0.9s ease-out;
+  }
+  .landing .shot {
+    animation: surfacing 0.6s 0.15s ease-out backwards;
+  }
+  #discover svg,
+  .tourTop a svg,
+  .story a svg,
+  #quickStart .beatStart i {
+    transition: transform 0.2s;
+  }
+  #discover:hover svg {
+    transform: translateY(4px);
+  }
+  .tourTop a:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .story a:hover svg {
+    transform: translateX(4px);
+  }
+  #quickStart .beatStart:hover i {
+    transform: rotate(-7deg) scale(1.05);
+  }
+  .editing #studio,
+  .libraryHeading,
+  #quickStart,
+  .sessionRow {
+    animation: surfacing 0.28s ease-out;
+  }
+  #catalogue[data-mode="mix"] .libraryHeading:before {
+    animation: mixArt 0.45s ease-out;
+  }
+  #catalogue[data-mode="create"] .libraryHeading:before {
+    animation: createArt 0.45s ease-out;
+  }
+  @keyframes mixArt {
+    from {
+      opacity: 0.35;
+      transform: translateX(2%);
+    }
+  }
+  @keyframes createArt {
+    from {
+      opacity: 0.35;
+      transform: translateX(-2%);
+    }
+  }
+  #workspace #views button {
+    transition:
+      color 0.18s,
+      box-shadow 0.18s;
+  }
+  .editing #studio #play svg {
+    animation: reveal 0.16s ease-out;
+  }
+  #conversation p:last-child {
+    animation: surfacing 0.25s ease-out;
+  }
+}
+
+@media (max-width: 740px) and (max-height: 740px) {
+  .scene .visual {
+    height: min(64vw, 29svh);
+  }
+  .scene .story h2 {
+    font-size: min(12vw, 7.2svh);
+  }
+  .scene .story p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .scene .machine {
+    width: min(82%, 43svh);
+  }
+  .scene .channels > div {
+    height: min(9vw, 5svh);
+  }
+  .scene .pressing {
+    width: min(49%, 23svh);
+  }
+}
+.tourSteps button:focus-visible {
+  outline-offset: 0;
+}
+@media (max-width: 740px) {
+  .story p {
+    text-wrap: pretty;
+  }
+  .scene .visual {
+    max-width: 100%;
+  }
+}

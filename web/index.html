@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="styles/mixer.css" />
     <link rel="stylesheet" href="styles/dialogs.css" />
     <link rel="stylesheet" href="styles/responsive.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
   </head>
   <body class="landing">
     <header>
@@ -57,7 +58,8 @@
     <div id="cover">
       <div class="art" aria-hidden="true">
         <div class="disc">
-          <div class="label"><span class="press">SURCO &nbsp; / &nbsp; 33 ⅓ RPM</span>
+          <div class="label">
+            <span class="press">SURCO &nbsp; / &nbsp; 33 ⅓ RPM</span>
             <svg
               width="48"
               height="38"
@@ -80,17 +82,88 @@
         <h1>
           Mezcla<span>.</span>
           <br />
-          <em>
-            Crea<span>.</span>
-          </em>
+          <em> Crea<span>.</span> </em>
         </h1>
         <p>Separa voces e instrumentos, crea tus propias bases y exporta la mezcla en MP3 o WAV.</p>
         <a class="go" href="#estudio">
           Comenzar
-          <i data-lucide="arrow-right"></i>
-        </a>
+          <i data-lucide="arrow-right"></i> </a>
+        <button id="discover">Descubrir<i data-lucide="arrow-down"></i></button>
       </div>
     </div>
+    <section id="tour" aria-label="Descubre Surco">
+      <div class="tourStage">
+        <div class="tourTop">
+          <span>Surco <i></i> En el estudio</span>
+          <a href="#estudio">Abrir estudio <i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <div class="tourScenes">
+          <article class="scene stems">
+            <div class="story">
+              <small>01 / Separación</small>
+              <h2>Una canción.<br /><em>Cuatro pistas.</em></h2>
+              <p>
+                Importa una canción y separa la voz, el bajo, la batería y el resto de instrumentos.
+                Quédate con las partes que te interesan.
+              </p>
+            </div>
+            <div class="visual" aria-hidden="true">
+              <div class="machine channels"></div>
+            </div>
+          </article>
+          <article class="scene beats">
+            <div class="story">
+              <small>02 / Creación</small>
+              <h2>De la idea<br /><em>al ritmo.</em></h2>
+              <p>
+                Describe el estilo, el tempo y los instrumentos. Prueba con «House a 124 BPM sin
+                bajo» y ajusta la base a tu gusto.
+              </p>
+            </div>
+            <div class="visual" aria-hidden="true">
+              <div class="machine pattern">
+                <div class="readout"><span>House</span>124 BPM</div>
+                <div class="pads"></div>
+              </div>
+            </div>
+          </article>
+          <article class="scene levelsDemo">
+            <div class="story">
+              <small>03 / Mezcla</small>
+              <h2>Tu voz.<br /><em>Tu mezcla.</em></h2>
+              <p>
+                Añade una toma de voz, ajusta el tono y mueve los niveles. También puedes pedirle al
+                asistente que resalte la voz.
+              </p>
+            </div>
+            <div class="visual" aria-hidden="true">
+              <div class="machine consoleDemo"></div>
+            </div>
+          </article>
+          <article class="scene release">
+            <div class="story">
+              <small>04 / Exportación</small>
+              <h2>Tu tema,<br /><em>listo para salir.</em></h2>
+              <p>
+                Revisa los niveles de la mezcla y exporta en MP3 para compartir o en WAV para
+                conservar el audio sin compresión.
+              </p>
+              <a href="#estudio">Comenzar <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="visual" aria-hidden="true">
+              <div class="pressing">
+                <div class="vinyl"></div>
+                <div class="jacket">surco<span>MP3 / WAV</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div role="navigation" class="tourSteps" aria-label="Capítulos del recorrido">
+          <button>Separar</button><button>Crear</button><button>Mezclar</button
+          ><button>Exportar</button>
+        </div>
+      </div>
+    </section>
     <div id="workspace">
       <div id="mobilebar">
         <button id="menu" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
@@ -264,7 +337,14 @@
           </a>
           <button id="modeName"></button>
           <h1>
-            <span id="title" aria-label="Nombre de la sesión" role="textbox" contenteditable="plaintext-only" spellcheck="false">Sesión</span>
+            <span
+              id="title"
+              aria-label="Nombre de la sesión"
+              role="textbox"
+              contenteditable="plaintext-only"
+              spellcheck="false"
+              >Sesión</span
+            >
             <button id="edit" aria-label="Renombrar"><i data-lucide="pencil"></i></button>
           </h1>
           <div class="right">
@@ -387,5 +467,6 @@
     <script src="js/sessions/editor.js"></script>
     <script src="js/ui/ios.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/ui/motion.js"></script>
   </body>
 </html>
