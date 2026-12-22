@@ -31,7 +31,7 @@ Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar d
 | **Creación** | Abre **Nueva sesión** y escribe «Lo-fi a 80 BPM» en el **Secuenciador**. | Obtienes una base de ocho compases que puedes editar por pistas. |
 | **Creación** | Pulsa **Añadir voz** y abre los tres puntos de la pista. | Puedes ajustar el inicio, estimar el tono a partir de otra pista y cambiarlo en semitonos. |
 
-**Guardar** conserva el proyecto editable en el navegador. **Exportar** genera un archivo estéreo a 44,1 kHz en WAV de 16 bits o MP3 de 192 kbps.
+Surco guarda los cambios automáticamente en este navegador. **Guardar** lo hace al instante. **Exportar** genera un archivo estéreo a 44,1 kHz en WAV de 16 bits o MP3 de 192 kbps.
 
 > [!IMPORTANT]
 > Las sesiones y referencias se almacenan por navegador, dispositivo y dirección web. La versión alojada y el servidor local tienen bibliotecas independientes. Al borrar los datos del sitio se eliminan los proyectos guardados en ese navegador.
@@ -74,6 +74,7 @@ La mezcla, el secuenciador y la exportación se ejecutan en el navegador. Los mo
 | Componente | Dónde funciona | Configuración |
 | --- | --- | --- |
 | **Demucs** | Web y escritorio | La primera separación descarga [HTDemucs ONNX](https://huggingface.co/timcsy/demucs-web-onnx), unos 181 MB. Para usarlo sin conexión desde el servidor local, guarda el modelo en `models/model.onnx`. |
+| **Importar audio por enlace** | Web y escritorio | Pega una URL HTTPS directa con acceso CORS en **Importar**. En navegadores compatibles, **Guardar copia en carpeta** organiza el audio por sesión y fuente. |
 | **Referencias** | Web y escritorio | Guarda enlaces de YouTube, Spotify y SoundCloud. Organízalos con carpetas, favoritos y notas. YouTube proporciona el título, el canal y la miniatura cuando están disponibles. |
 | **Audio abierto** | Web y escritorio | En Importar, busca en Wikimedia Commons y añade audio directamente. Comprueba las condiciones de la licencia. |
 | **Búsqueda e importación desde YouTube y SoundCloud** | Windows con `npm start` | Instala el ejecutable verificado indicado a continuación. Busca por artista o título o pega un enlace. **Añadir a la mezcla** lee el audio en memoria sin crear un archivo en Descargas. |

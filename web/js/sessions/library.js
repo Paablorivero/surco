@@ -194,7 +194,8 @@ function organizer(record) {
           tx = db.transaction("sessions", "readwrite"),
           store = tx.objectStore("sessions");
         const current = await readRequest(store.get(record.id));
-        store.put({ ...current, ...values }, record.id);
+        if (!current) throw Error();
+        store.put({ ...current, ...values, revision: uid() }, record.id);
         await finished(tx);
         selectedFolder = null;
         await loadLibrary(category);

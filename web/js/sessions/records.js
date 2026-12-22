@@ -64,7 +64,7 @@ function drawRecords(list, visible) {
   previewObserver.disconnect();
   $("recordTable").hidden = !visible.length;
   const serial = records.reduce((n, r) => Math.max(n, Number(r.number) || 0), 0);
-  $("edition").textContent = "SURCO · " + serialLabel(serial) + " / " + Math.max(999, serial);
+  $("edition").textContent = "SURCO · " + serialLabel(serial) + (category ? " / CREA" : " / MIX");
   const last = getPref(category ? "lastCreation" : "lastMix", null);
   const date = new Intl.DateTimeFormat("es", { day: "2-digit", month: "short", year: "2-digit" });
   for (const r of visible) {

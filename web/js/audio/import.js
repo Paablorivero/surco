@@ -14,28 +14,45 @@ $("files").onchange = (e) => {
 function reset() {
   stop();
   tracks = [];
+  if (demo) projectInfo.bpm = "";
   demo = false;
   pos = 0;
 }
-function importFiles(files, v) {
-  if (simpleMix && v) applyMixView(false);
+async function readImport(file) {
+  const audio = await ctx.decodeAudioData(await file.arrayBuffer());
+  if (!audio.length) throw Error();
+  return audio;
+}
+function importFiles(files, v, first = null, skipped = 0) {
   return run(async () => {
     stop();
+    let added = 0,
+      copy = "";
     for (let f of files) {
       msg("Leyendo " + f.name);
-      let a = await ctx.decodeAudioData(await f.arrayBuffer());
+      let a;
+      try {
+        a = first || (await readImport(f));
+      } catch {
+        skipped++;
+        continue;
+      }
+      first = null;
+      if (simpleMix && v) applyMixView(false);
       if (demo && !v) {
         let voices = tracks.filter((t) => t.voice && !t.stem);
         reset();
         tracks = voices;
       }
       track(f.name, a, v);
-      msg(
-        v
-          ? "Voz con filtro y compresor · Ajusta el tono en los tres puntos."
-          : "Audio importado · " + tracks.length + " pistas",
-      );
+      added++;
+      copy = await archiveAudio(f, f.name, v ? "Voces" : "Archivos");
     }
+    msg(
+      [added + " importados", skipped ? skipped + " archivos no válidos" : "", copy]
+        .filter(Boolean)
+        .join(" · "),
+    );
   });
 }
 window.ondragover = (e) => e.preventDefault();

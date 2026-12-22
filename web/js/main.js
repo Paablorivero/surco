@@ -15,7 +15,7 @@ mode(false);
 render();
 playIcon();
 tick();
-$("store").onclick = persist;
+$("store").onclick = () => persist();
 $("split").onclick = () => splitMenu();
 $("assistantToggle").onclick = () => panel(!page.classList.contains("ai-open"));
 $("closeAI").onclick = () => panel(false);

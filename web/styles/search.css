@@ -126,3 +126,33 @@
   display: inline-flex;
   vertical-align: middle;
 }
+
+#referenceHub .archiveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  border-block: 1px solid var(--stroke);
+  padding: 9px 0;
+  margin-top: 12px;
+}
+#referenceHub .archiveBar span {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font: 14px/1.45 Arial;
+}
+#modal #referenceHub .archiveBar button {
+  font: 600 14px Arial;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0 10px;
+  min-height: 42px;
+  background: var(--soft);
+  color: var(--ink);
+  margin: 0;
+}
+#modal #referenceHub .archiveBar button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}

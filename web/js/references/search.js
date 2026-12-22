@@ -1,3 +1,44 @@
+function directAudioLink(text) {
+  try {
+    const u = new URL(text);
+    if (
+      u.protocol !== "https:" ||
+      u.username ||
+      u.password ||
+      u.port ||
+      !/\.(mp3|wav|ogg|opus|flac|m4a|aac|aiff?|webm)$/i.test(u.pathname)
+    )
+      return null;
+    return {
+      name: "Enlace",
+      title: decodeURIComponent(u.pathname.split("/").pop()),
+      channel: u.hostname,
+      file: u.href,
+      url: u.href,
+      direct: true,
+    };
+  } catch {
+    return null;
+  }
+}
+function linkedAudio(url, signal) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker("workers/audio-link.js");
+    const finish = (error, blob) => {
+      clearTimeout(timer);
+      worker.terminate();
+      signal.removeEventListener("abort", cancel);
+      if (error) reject(new Error(error));
+      else resolve(new Response(blob));
+    };
+    const cancel = () => finish("Importación cancelada.");
+    const timer = setTimeout(() => finish("La fuente ha tardado demasiado."), 90000);
+    signal.addEventListener("abort", cancel, { once: true });
+    worker.onmessage = ({ data }) => finish(data.error, data.blob);
+    worker.onerror = () => finish("No se pudo leer el enlace.");
+    worker.postMessage(url);
+  });
+}
 // Las plataformas se abren en sus reproductores. Solo los archivos decodificables se añaden al proyecto.
 function editableSource(r) {
   if (r.file) return true;
@@ -83,7 +124,9 @@ async function importOnline(r) {
   try {
     const signal = controller.signal;
     let response;
-    if (r.file) {
+    if (r.direct) {
+      response = await linkedAudio(r.file, signal);
+    } else if (r.file) {
       if (new URL(r.file).origin !== "https://upload.wikimedia.org")
         throw Error("Fuente no disponible.");
       response = await fetch(r.file, {
@@ -114,7 +157,9 @@ async function importOnline(r) {
       chunks.push(value);
     }
     status.textContent = "Leyendo el audio…";
-    const audio = await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer());
+    const blob = new Blob(chunks);
+    chunks.length = 0;
+    const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
     if (signal.aborted || sessionId !== session || !panel.open) return;
     if (audio.duration > 1800) throw Error("Selecciona audio de hasta 30 minutos.");
     if (demo) {
@@ -124,10 +169,13 @@ async function importOnline(r) {
     }
     const title = r.title || (r.name === "YouTube" ? "YouTube · " + videoID(r) : refTitle(r));
     track(title, audio);
-    if (r.file) conversation("Fuente · " + r.title + " · " + r.channel + " · " + r.url);
+    if (r.file && !r.direct)
+      conversation("Fuente · " + r.title + " · " + r.channel + " · " + r.url);
     render();
+    panel.removeEventListener("close", cancel);
     panel.close();
-    msg("Añadida · " + title + " · Pulsa Guardar para conservarla.");
+    const copy = await archiveAudio(blob, title, r.name);
+    msg(["Añadida · " + title, copy].filter(Boolean).join(" · "));
   } catch (error) {
     if (!controller.signal.aborted)
       status.textContent =
@@ -138,6 +186,7 @@ async function importOnline(r) {
     busy = false;
     hub.inert = false;
     panel.removeEventListener("close", cancel);
+    if (!controller.signal.aborted && !panel.open && sessionId === session) autosave();
   }
 }
 
@@ -163,7 +212,8 @@ function setupMusicSearch(library) {
   const action = $("saveRef");
   input.type = "search";
   input.maxLength = 1024;
-  input.placeholder = "Canción, artista o enlace";
+  input.placeholder = "Canción, artista o enlace de audio";
+  if (sessionId) archiveControls(hub);
   input.setAttribute("aria-label", input.placeholder);
   const links = hub.querySelector(".refColumns");
   const player = $("refPlayer");
@@ -187,12 +237,13 @@ function setupMusicSearch(library) {
   }
   function change() {
     resetResults();
-    const direct = parseLink(input.value);
+    const direct = parseLink(input.value) || (sessionId && directAudioLink(input.value));
+    const instant = direct && (!library || direct.direct) && sessionId && editableSource(direct);
     const external =
       !direct && (picker.value === "spotify" || (!localServices && picker.value !== "commons"));
     action.innerHTML =
       icon(external ? "arrow-up-right" : direct ? "link" : "search") +
-      (external ? "Buscar fuera" : direct ? "Ver enlace" : "Buscar");
+      (instant ? "Importar audio" : external ? "Buscar fuera" : direct ? "Ver enlace" : "Buscar");
     note.textContent = direct
       ? !editableSource(direct)
         ? "Este enlace permite escuchar y guardar una referencia."
@@ -316,9 +367,13 @@ function setupMusicSearch(library) {
     const term = input.value.trim(),
       source = picker.value;
     if (!term) return (status.textContent = "Escribe un título o pega un enlace.");
-    const direct = parseLink(term);
+    const direct = parseLink(term) || (sessionId && directAudioLink(term));
     if (direct) {
       const item = refs.find((r) => r.url === direct.url) || direct;
+      if ((!library || item.direct) && sessionId && editableSource(item)) {
+        if (item.name === "YouTube" && !item.title) void loadTitle(item);
+        return importOnline(item);
+      }
       showResults([item]);
       if (item.name === "YouTube" && !item.title) {
         const link = results.querySelector("article a");
@@ -328,7 +383,8 @@ function setupMusicSearch(library) {
       return;
     }
     if (/^https?:/i.test(term))
-      return (status.textContent = "Pega un enlace de YouTube, Spotify o SoundCloud.");
+      return (status.textContent =
+        "Pega un enlace musical o una URL HTTPS que termine en MP3, WAV, FLAC, M4A, OGG o WebM.");
     if (term.length > 120) return (status.textContent = "Acorta la búsqueda a 120 caracteres.");
     if (source === "spotify" || (!localServices && source !== "commons")) {
       const roots = {

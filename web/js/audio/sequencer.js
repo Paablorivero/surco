@@ -9,7 +9,7 @@ function compose(text, ref) {
     ),
     beat = 60 / bpm,
     N = Math.round(R * beat * 32);
-  if (!projectInfo.bpm) projectInfo.bpm = String(bpm);
+  if (!projectInfo.bpm || !tracks.some((t) => !t.voice)) projectInfo.bpm = String(bpm);
   let seed = Array.from(text).reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 9),
     rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const buffers = Array.from({ length: 3 }, () => ctx.createBuffer(1, N, R)),

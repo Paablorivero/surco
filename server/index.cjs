@@ -29,9 +29,11 @@ http
       res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader(
         "Content-Security-Policy",
-        u.pathname === "/workers/demucs.js" || u.pathname.startsWith("/vendor/onnx/")
-          ? workerPolicy
-          : documentPolicy + "; frame-ancestors 'none'",
+        u.pathname === "/workers/audio-link.js"
+          ? "default-src 'none'; connect-src https:"
+          : u.pathname === "/workers/demucs.js" || u.pathname.startsWith("/vendor/onnx/")
+            ? workerPolicy
+            : documentPolicy + "; frame-ancestors 'none'",
       );
       if (process.argv.includes("--red") && /^\/(ai|youtube)\//.test(u.pathname))
         return res.writeHead(403).end();

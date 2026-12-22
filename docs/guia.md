@@ -55,9 +55,11 @@ En Importar puedes cargar audio editable o pegar direcciones de YouTube, Spotify
 
 ## Buscar y añadir canciones
 
-1. Abre una sesión y pulsa **Importar** o **Añadir canciones**. Elige la fuente y busca por artista o título. También puedes pegar directamente un enlace y pulsar **Ver enlace**.
+1. Abre una sesión y pulsa **Importar** o **Añadir canciones**. Elige la fuente y busca por artista o título. Pega una URL HTTPS directa a un archivo MP3, WAV, FLAC, M4A, OGG, Opus, AIFF, AAC o WebM y pulsa **Importar audio**. El servidor de origen debe permitir la lectura desde el navegador (CORS) sin redirecciones ni credenciales. Se admiten archivos de hasta 80 MB y 30 minutos que el navegador pueda decodificar. Para escuchar antes de añadir, usa **Referencias** con enlaces de plataformas.
 2. Pulsa el icono de reproducción para escuchar. **Guardar referencia** conserva el enlace. **Añadir a la mezcla** incorpora el audio a la sesión sin generar una copia en Descargas. La primera importación reemplaza la demo.
-3. Pulsa **Guardar** para conservar el audio en el almacenamiento del navegador. La web y el servidor local guardan las sesiones por separado.
+3. La sesión se guarda automáticamente en el navegador cada tres segundos si ha cambiado y el editor está libre. **Guardar** permite hacerlo al instante. Si dos pestañas guardan cambios sobre la misma versión, Surco conserva una copia independiente. La web y el servidor local guardan las sesiones por separado.
+
+4. En navegadores de escritorio compatibles, pulsa **Guardar copia en carpeta** y autoriza una ubicación. Surco crea carpetas por sesión y fuente, por ejemplo `Surco/Mezcla 001/Enlace`. Copia el audio importado en su formato original con un identificador para evitar sobrescrituras. **Desactivar copias** conserva los archivos existentes. Si se pierde el permiso, vuelve a elegir la carpeta. Las copias contienen audio, no los ajustes del proyecto.
 
 En Windows, abre **Abrir.cmd** con el ejecutable verificado en **tools/yt-dlp.exe**. En **127.0.0.1:4267** puedes buscar dentro de Surco en YouTube y SoundCloud e importar audio público autorizado de hasta 30 minutos y 80 MB si existe un formato compatible. La consulta se envía al proveedor seleccionado. No se usan cuentas ni cookies. El servidor no admite enlaces arbitrarios ni conexiones desde la wifi para estas operaciones.
 
