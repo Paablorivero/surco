@@ -115,3 +115,9 @@ Para modificar el proyecto, empieza por la [guía de arquitectura](docs/arquitec
 Surco utiliza [Lucide](web/vendor/lucide/) para los iconos, [Barlow Condensed](web/assets/fonts/) para la tipografía, [demucs-web](web/vendor/demucs/) y [ONNX Runtime](web/vendor/onnx/) para separar pistas, y [lamejs](web/vendor/lamejs/) para codificar MP3. Los logotipos tecnológicos del README proceden de [Simple Icons](https://github.com/simple-icons/simple-icons/tree/16.41.0).
 
 [Licencias de las dependencias y recursos](licenses/)
+
+## Cuentas y nube
+
+La web publicada permite iniciar sesión con ChatGPT. La administración y dos plazas fundadoras están reservadas. Cada fundador puede invitar a cinco usuarios normales. El trabajo local sigue disponible sin cuenta. Consulta la [guía de invitaciones y almacenamiento](docs/guia.md#cuentas-y-copias-en-la-nube).
+
+El servidor de la web alojada está en [cloud/worker.mjs](cloud/worker.mjs). Para este despliegue, Sites sirve los recursos de `dist/client/`, el Worker en `dist/server/index.js` y aplica [las migraciones SQLite](drizzle/) a D1. Utiliza los enlaces `DB` y `BUCKET` para D1 y R2. Configura `SURCO_ADMIN_EMAIL` como secreto del servidor. La identidad procede de las cabeceras verificadas por Sites. Nunca expongas este Worker directamente con cabeceras de identidad proporcionadas por el cliente. La compilación estática por sí sola no incluye estos servicios.

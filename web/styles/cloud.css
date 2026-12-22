@@ -1,0 +1,99 @@
+#cloudPanel {
+  overflow-wrap: anywhere;
+}
+#modal #cloudPanel h3 {
+  margin: 22px 0 8px;
+  font: italic 700 24px/1.1 var(--display);
+  text-transform: uppercase;
+}
+#modal #cloudPanel p {
+  color: var(--ink);
+  font: 15px/1.5 Arial;
+  margin: 10px 0;
+}
+#modal #cloudPanel .cloudLogin,
+#modal #cloudPanel button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px 14px;
+  min-height: 44px;
+  width: 100%;
+  margin: 8px 0;
+  border-radius: 0;
+  font: 600 15px Arial;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+#modal #cloudPanel .cloudLogin,
+#modal #cloudPanel .orange {
+  background: #ff4a1c;
+  color: #0e0e0d;
+}
+#modal #cloudPanel .line {
+  border: 1px solid var(--stroke);
+  background: var(--soft);
+  color: var(--ink);
+}
+#modal #cloudPanel .line:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cloudLogout {
+  color: var(--ink);
+  font: 14px Arial;
+  text-underline-offset: 4px;
+}
+#cloudPanel input,
+#cloudPanel progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+#cloudPanel progress {
+  height: 10px;
+}
+.cloudRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--stroke);
+  padding: 10px 0;
+  font: 600 15px Arial;
+}
+.cloudRow div {
+  flex: 1 1 144px;
+  min-width: 0;
+}
+.cloudRow small {
+  display: block;
+  color: var(--muted);
+  font: 13px/1.5 monospace;
+  margin-top: 3px;
+}
+#modal #cloudPanel .cloudRow button {
+  width: auto;
+  padding: 6px 9px;
+  margin: 0;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  body:not(.editing) #workspace #mobilebar {
+    gap: 3px;
+  }
+  #workspace #mobilebar :is(#refShortcut, #accountButton, #libraryHelp, .theme) {
+    min-width: 40px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 375px) {
+  #mobilebar .brand {
+    font-size: 23px;
+  }
+  #workspace #mobilebar :is(#refShortcut, #accountButton, #libraryHelp, .theme) {
+    min-width: 36px;
+    width: 36px;
+  }
+}

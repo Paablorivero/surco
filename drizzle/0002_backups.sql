@@ -1,0 +1,8 @@
+CREATE TABLE backups (
+ id TEXT PRIMARY KEY NOT NULL,
+ owner TEXT NOT NULL REFERENCES accounts(id),
+ title TEXT NOT NULL,
+ bytes INTEGER NOT NULL CHECK(bytes>0),
+ received INTEGER NOT NULL DEFAULT 0,
+ created INTEGER NOT NULL
+);

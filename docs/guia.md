@@ -90,3 +90,21 @@ Busca por título, ID, género, carpeta, modo o BPM. En el botón de organizaci�
 **Descargar .surco** recoge las pistas guardadas, sus ajustes y el historial del asistente en un solo archivo sin comprimir. Puede ocupar bastante más que un MP3. Guarda este archivo en otro dispositivo y selecciona **Abrir .surco** en la biblioteca de destino. La importación asigna un ID nuevo y conserva la sesión original. Es una copia manual, sin sincronización automática. La biblioteca de enlaces y las preferencias del navegador quedan fuera del archivo.
 
 **Proteger almacenamiento** pide al navegador conservar los datos cuando necesite liberar espacio. Puede rechazarlo. Si borras los datos del sitio o cambias de navegador, necesitarás la copia .surco.
+
+## Cuentas y copias en la nube
+
+En la web alojada, pulsa el icono de perfil en la biblioteca y elige **Entrar con ChatGPT**. La cuenta administradora se activa con su correo verificado. Desde ese perfil, genera por separado los enlaces reservados a Jaime y Ander. Cada persona debe abrir el suyo, iniciar sesión con su propia cuenta y pulsar **Aceptar invitación**.
+
+Los enlaces se muestran una vez y caducan en siete días. Envíalos en privado. La primera persona que acepte un enlace válido desde una cuenta nueva obtiene esa plaza. Si pierdes un enlace pendiente, cancélalo y genera otro. Las invitaciones ordinarias siempre crean una cuenta normal.
+
+| Perfil | Invitaciones ordinarias | Cuota inicial |
+|---|---|---|
+| Administración | Sin límite de plazas | 2 GiB |
+| Cada fundador | Cinco entre aceptadas y pendientes | 1 GiB |
+| Cuenta normal | Ninguna | 256 MiB |
+
+La cuota se aplica a las copias guardadas en Surco, no al espacio del ordenador. Cancelar una invitación pendiente o dejar que caduque libera su plaza. Las aceptadas siguen contando.
+
+En una sesión guardada, pulsa **Organizar → Guardar en nube → Subir copia**. La copia contiene audio, ajustes e historial del asistente. Las modificaciones posteriores siguen guardándose en el navegador. Cada subida ocupa espacio adicional. En **Mi cuenta → Mis copias** puedes recuperar una versión como sesión local independiente o borrar una copia, incluidas las subidas incompletas.
+
+Cerrar la sesión de la nube no borra los proyectos locales. En equipos compartidos, usa perfiles de navegador distintos. Guarda además una copia .surco de los proyectos importantes.

@@ -151,6 +151,13 @@ function recordOptions(record) {
   actions.id = "recordTools";
   actions.innerHTML =
     '<button id="backupProject">Descargar .surco</button><button id="copyRecord">Duplicar sesión</button><button id="trashRecord">Mover a papelera</button>';
+  if (surcoCloud.enabled) {
+    const cloud = document.createElement("button");
+    cloud.id = "uploadProject";
+    cloud.textContent = "Guardar en nube";
+    cloud.onclick = () => surcoCloud.upload(record);
+    actions.prepend(cloud);
+  }
   $("body").append(actions);
   $("backupProject").onclick = () => downloadProject(record);
   $("copyRecord").onclick = () => changeRecord(record, "copy");

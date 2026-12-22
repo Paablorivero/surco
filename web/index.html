@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="styles/simple.css" />
     <link rel="stylesheet" href="styles/search.css" />
     <link rel="stylesheet" href="styles/catalogue.css" />
+    <link rel="stylesheet" href="styles/cloud.css" />
   </head>
   <body class="landing">
     <header>
@@ -208,7 +209,11 @@
           <i data-lucide="library"></i>
           <span>Referencias</span>
         </button>
-        <button id="libraryHelp" aria-label="Guía rápida"><i data-lucide="circle-help"></i></button>
+        <button hidden id="accountButton" aria-label="Mi cuenta y nube">
+          <i data-lucide="circle-user-round"></i></button
+        ><button id="libraryHelp" aria-label="Guía rápida">
+          <i data-lucide="circle-help"></i>
+        </button>
         <button class="theme"></button>
       </div>
       <div id="shade"></div>
@@ -547,6 +552,7 @@
     <script src="js/ui/ios.js"></script>
     <script src="js/audio/transitions.js"></script>
     <script src="js/ui/simple.js"></script>
+    <script src="js/sessions/cloud.js"></script>
     <script src="js/main.js"></script>
     <script src="js/ui/motion.js"></script>
   </body>
