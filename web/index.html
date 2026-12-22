@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://www.youtube.com; media-src 'self' blob:; worker-src 'self'; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://www.youtube.com https://commons.wikimedia.org https://upload.wikimedia.org; media-src 'self' blob: https://upload.wikimedia.org; worker-src 'self'; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://w.soundcloud.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'"
     />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="manifest" href="manifest.webmanifest?v=2" />
@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="styles/responsive.css" />
     <link rel="stylesheet" href="styles/motion.css" />
     <link rel="stylesheet" href="styles/simple.css" />
+    <link rel="stylesheet" href="styles/search.css" />
   </head>
   <body class="landing">
     <header>
@@ -493,6 +494,7 @@
     <script src="js/ui/theme.js"></script>
     <script src="js/references/platforms.js"></script>
     <script src="js/sessions/library.js"></script>
+    <script src="js/references/search.js"></script>
     <script src="js/references/library.js"></script>
     <script src="js/audio/separation.js"></script>
     <script src="js/sessions/storage.js"></script>

@@ -1,0 +1,128 @@
+/* Búsqueda en línea y biblioteca de referencias */
+#modal #referenceHub .searchHint {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#modal #referenceHub #musicSource {
+  flex: 0 0 178px;
+  font-size: 16px;
+}
+#onlineResults article {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--stroke);
+}
+#onlineResults article > div {
+  flex: 1;
+  min-width: 0;
+}
+#onlineResults a {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+#onlineResults a:hover {
+  color: var(--contrast);
+}
+#onlineResults a:after {
+  content: " ↗";
+  color: var(--muted);
+}
+#onlineResults small {
+  display: block;
+  color: var(--muted);
+  font: 13px/1.5 Arial;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+#modal #onlineResults button {
+  min-height: 44px;
+  padding: 0 12px;
+  gap: 7px;
+  margin: 0;
+}
+#modal #onlineResults > button {
+  color: var(--contrast);
+  padding-left: 0;
+  margin-bottom: 8px;
+}
+#modal #onlineResults article button:not(.orange) {
+  background: var(--soft);
+}
+#modal #onlineResults article button:not(.orange):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+#modal #refPlayer {
+  max-width: 680px;
+  margin: 8px auto;
+}
+#modal #referenceHub #error {
+  overflow-wrap: anywhere;
+}
+#modal #referenceHub .refActions {
+  flex-wrap: wrap;
+}
+@media (max-width: 940px) {
+  #modal #referenceHub .refAdd {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #modal #referenceHub .refAdd #url {
+    grid-column: 1/-1;
+    width: 100%;
+    order: -1;
+  }
+  #modal #referenceHub .refAdd #local {
+    grid-column: 1/-1;
+    order: 2;
+  }
+  #modal #referenceHub .refAdd #musicSource {
+    width: 100%;
+    padding-inline: 9px;
+  }
+  #onlineResults article {
+    flex-wrap: wrap;
+  }
+  #onlineResults article > div {
+    flex-basis: 100%;
+  }
+  #modal #onlineResults article button {
+    padding: 0 9px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  #modal #onlineResults article .orange {
+    flex: 1;
+    justify-content: center;
+  }
+  #modal #referenceHub .refActions {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 500px) {
+  #modal #onlineResults article button.orange {
+    flex: 1 0 100%;
+  }
+  #modal #onlineResults article button:nth-child(3) {
+    flex: 1;
+    justify-content: center;
+  }
+  #modal #referenceHub .searchHint {
+    font-size: 13px;
+  }
+}
+
+#refPlayer audio {
+  width: calc(100% - 55px);
+  vertical-align: middle;
+}
+#refPlayer audio + button {
+  display: inline-flex;
+  vertical-align: middle;
+}

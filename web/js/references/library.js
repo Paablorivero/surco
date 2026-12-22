@@ -287,36 +287,7 @@ function importMenu(library = false) {
     refSort = e.target.value;
     showLinks();
   };
-  $("url").onkeydown = (e) => {
-    if (e.key === "Enter") $("saveRef").click();
-  };
-  $("saveRef").onclick = () => {
-    const source = parseLink($("url").value);
-    if (!source)
-      return ($("error").textContent =
-        "Pega un enlace válido a un vídeo, canción o lista compatible.");
-    const duplicate = refs.find((r) => r.url === source.url);
-    if (duplicate) {
-      $("error").textContent = "Ya está guardada. Puedes cambiarla de carpeta.";
-      return refEditor(duplicate);
-    }
-    const r = {
-      ...source,
-      folder: refFilter.startsWith("f:") ? refFilter.slice(2) : "",
-      favorite: refFilter === "stars",
-      title: "",
-      note: "",
-      channel: "",
-    };
-    refs.unshift(r);
-    clearRefSearch();
-    refSort = $("refSort").value = "recent";
-    if (saveRefs()) $("error").textContent = "Guardada en " + (r.folder || "tu biblioteca") + ".";
-    $("url").value = "";
-    drawRefFolders();
-    showLinks();
-    loadTitle(r);
-  };
+  setupMusicSearch(library);
   drawRefFolders();
   showLinks();
   refreshTitles();
@@ -386,7 +357,7 @@ function showLinks() {
       ? "Prueba con otro título o cambia la plataforma."
       : favorite
         ? "Marca una referencia con la estrella para verla aquí."
-        : "Pega un enlace arriba para guardar una canción y organizarla por carpetas.";
+        : "Busca una canción o pega su enlace para guardarla y organizarla por carpetas.";
     empty.innerHTML =
       icon(searching ? "search" : favorite ? "star" : "disc-3") +
       "<strong>" +
@@ -441,6 +412,11 @@ function showLinks() {
       favorite,
       refButton("folder-cog", "Organizar referencia", () => refEditor(r)),
     );
+    if (sessionId && editableSource(r)) {
+      const add = refButton("plus", "Añadir", () => importOnline(r), true);
+      add.className = "orange";
+      actions.append(add);
+    }
     if (sessionId && r.name === "YouTube" && localServices) {
       const download = refButton(
         "download",
@@ -491,6 +467,12 @@ function showLinks() {
   icons();
 }
 $("modal").addEventListener("close", () => {
+  $("body")
+    .querySelectorAll("audio")
+    .forEach((a) => {
+      a.pause();
+      a.remove();
+    });
   $("body")
     .querySelectorAll("iframe")
     .forEach((f) => f.remove());

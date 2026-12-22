@@ -75,6 +75,8 @@ La mezcla, el secuenciador y la exportación se ejecutan en el navegador. Los mo
 | --- | --- | --- |
 | **Demucs** | Web y escritorio | La primera separación descarga [HTDemucs ONNX](https://huggingface.co/timcsy/demucs-web-onnx), unos 181 MB. Para usarlo sin conexión desde el servidor local, guarda el modelo en `models/model.onnx`. |
 | **Referencias** | Web y escritorio | Guarda enlaces de YouTube, Spotify y SoundCloud. Organízalos con carpetas, favoritos y notas. YouTube proporciona el título, el canal y la miniatura cuando están disponibles. |
+| **Audio abierto** | Web y escritorio | En Importar, busca en Wikimedia Commons y añade audio directamente. Comprueba las condiciones de la licencia. |
+| **Búsqueda e importación desde YouTube y SoundCloud** | Windows con `npm start` | Instala el ejecutable verificado indicado a continuación. Busca por artista o título o pega un enlace. **Añadir a la mezcla** lee el audio en memoria sin crear un archivo en Descargas. |
 | **Descarga de YouTube** | Windows con `npm start` | Coloca [yt-dlp.exe 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) en `tools/yt-dlp.exe`. Usa vídeos propios o autorizados para descarga. |
 | **Ollama** · experimental | Escritorio con `npm start` | Ejecuta `ollama pull qwen2.5:3b` y activa el servicio en el puerto `11434` para interpretar instrucciones de mezcla. |
 | **ACE-Step 1.5** · experimental | Escritorio con `npm start` | Define `SURCO_ACE_OUTPUT_DIR` con la ruta absoluta de la carpeta de salida antes de arrancar Surco. Activa la [API local de ACE-Step](https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/API.md) en el puerto `8001` para generar instrumentales de 30 segundos. |
@@ -87,7 +89,7 @@ Crea las carpetas `models/` y `tools/` cuando instales los componentes correspon
 - **La separación tarda varios minutos.** Comprueba la conexión durante la primera descarga. El procesamiento depende de la memoria y la CPU del dispositivo. Puedes cancelar y probar un fragmento más corto.
 - **Falta una sesión guardada.** Comprueba que has abierto la misma dirección en el mismo perfil del navegador. Revisa también si la guardaste en Mezcla o Creación.
 - **El móvil no conecta al servidor.** Comprueba que el ordenador sigue ejecutando `npm run start:lan` y utiliza la dirección de la red privada que indica la terminal.
-- **Una referencia no se escucha en la mezcla exportada.** El reproductor sirve para escuchar y comparar. Importa una copia de audio autorizada para incorporarla a la línea de tiempo.
+- **Una referencia no se escucha en la mezcla exportada.** El reproductor sirve para escuchar y comparar. Usa **Añadir** si está disponible o importa una copia de audio autorizada para incorporarla a la línea de tiempo.
 
 </details>
 

@@ -396,7 +396,7 @@ function drawSimple(groups) {
   });
   icons();
 }
-$("addSongs").onclick = () => choose(false);
+$("addSongs").onclick = () => importMenu();
 $("simpleSeek").oninput = (e) => seek((duration() * Number(e.target.value)) / 1000);
 function simpleTimeline() {
   if (!simpleMix || !sessionId) return;

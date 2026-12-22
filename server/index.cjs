@@ -36,7 +36,7 @@ http
       if (process.argv.includes("--red") && /^\/(ai|youtube)\//.test(u.pathname))
         return res.writeHead(403).end();
       if (u.pathname.startsWith("/youtube/"))
-        return await require("./youtube.cjs")(req, res, u.pathname.slice(9));
+        return await require("./youtube.cjs")(req, res, u.pathname.slice(9), u.searchParams);
       if (u.pathname.startsWith("/ai/")) return await require("./ai.cjs")(req, res, u);
       const asset = u.pathname === "/" ? "index.html" : u.pathname.slice(1);
       const model = asset === "model.onnx";

@@ -53,6 +53,18 @@ Pulsa Comenzar para acceder al estudio. El logo vuelve al inicio sin cerrar la s
 
 En Importar puedes cargar audio editable o pegar direcciones de YouTube, Spotify y SoundCloud. En Referencias puedes escuchar el contenido permitido por cada plataforma o abrirlo en su web. Al pulsar Escuchar se contacta con el proveedor externo. Si tienes un enlace corto, abre la página y copia la dirección completa. Usar archivo permite elegir una copia local para mezclar. Los enlaces no se incluyen en el audio exportado.
 
+## Buscar y añadir canciones
+
+1. Abre una sesión y pulsa **Importar** o **Añadir canciones**. Elige la fuente y busca por artista o título. También puedes pegar directamente un enlace y pulsar **Ver enlace**.
+2. Pulsa el icono de reproducción para escuchar. **Guardar referencia** conserva el enlace. **Añadir a la mezcla** incorpora el audio a la sesión sin generar una copia en Descargas. La primera importación reemplaza la demo.
+3. Pulsa **Guardar** para conservar el audio en el almacenamiento del navegador. La web y el servidor local guardan las sesiones por separado.
+
+En Windows, abre **Abrir.cmd** con el ejecutable verificado en **tools/yt-dlp.exe**. En **127.0.0.1:4267** puedes buscar dentro de Surco en YouTube y SoundCloud e importar audio público autorizado de hasta 30 minutos y 80 MB si existe un formato compatible. La consulta se envía al proveedor seleccionado. No se usan cuentas ni cookies. El servidor no admite enlaces arbitrarios ni conexiones desde la wifi para estas operaciones.
+
+**Audio abierto** busca en Wikimedia Commons en todas las versiones. Abre el título para consultar la fuente, la autoría y la licencia antes de reutilizar el audio. La fuente de cada importación se anota en el historial del asistente.
+
+En la web alojada y en iOS, las búsquedas de YouTube y SoundCloud abren la plataforma. Los enlaces se pueden escuchar y guardar como referencias. Spotify funciona de esa misma forma en todas las versiones.
+
 ## Descargar audio de YouTube en Windows
 
 Abre Surco en http://127.0.0.1:4267 desde el ordenador. En Importar, guarda un enlace de YouTube y elige Descargar. Selecciona MP3 a 192 kbps o WAV y pulsa Descargar e importar. Se guarda una copia mediante el navegador y se añade la pista decodificada a la sesión sin volver a comprimirla. Si el navegador bloquea el guardado, pulsa Guardar otra vez. La primera importación sustituye a la demo conservando las voces añadidas.

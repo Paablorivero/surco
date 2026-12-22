@@ -10,7 +10,7 @@ async function verified() {
   return hash.digest("hex") === sha256;
 }
 let running = false;
-module.exports = async function audio(req, res, id) {
+module.exports = async function audio(req, res, id, params) {
   function fail(code, error) {
     if (res.destroyed || res.writableEnded) return;
     res
@@ -23,9 +23,34 @@ module.exports = async function audio(req, res, id) {
     req.headers.host !== "127.0.0.1:" + req.socket.localPort ||
     req.headers.origin !== "http://" + req.headers.host ||
     req.headers["x-surco"] !== "1" ||
-    !/^[-\w]{11}$/.test(id)
+    req.socket.localPort !== 4267 ||
+    process.argv.includes("--red")
   )
     return fail(403, "Abre Surco en el ordenador desde 127.0.0.1 para descargar.");
+  const search = id === "search";
+  const sc = id === "soundcloud";
+  const source = params.get("source");
+  const term = params.get("q")?.trim();
+  const slug = params.get("track");
+  const soundPath = /^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+$/;
+  let input;
+  if (search) {
+    if (
+      !["youtube", "soundcloud"].includes(source) ||
+      !term ||
+      term.length > 120 ||
+      /[\x00-\x1f]/.test(term)
+    )
+      return fail(400, "Escribe un título o artista válido.");
+    input = (source === "youtube" ? "ytsearch20:" : "scsearch8:") + term;
+  } else if (sc) {
+    if (!slug || slug.length > 300 || !soundPath.test(slug))
+      return fail(400, "Usa el enlace público de una canción de SoundCloud.");
+    input = "https://soundcloud.com/" + slug;
+  } else {
+    if (!/^[-\w]{11}$/.test(id)) return fail(400, "Enlace de YouTube inválido.");
+    input = "https://www.youtube.com/watch?v=" + id;
+  }
   if (running) return fail(409, "Hay una descarga en curso.");
   running = true;
   if (!(await verified().catch(() => false)) || res.destroyed) {
@@ -49,16 +74,22 @@ module.exports = async function audio(req, res, id) {
       "20",
       "--retries",
       "1",
-      "--match-filters",
-      "!is_live & duration <= 1800",
-      "--max-filesize",
-      "80M",
-      "-f",
-      "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio",
-      "-o",
-      "-",
+      ...(search
+        ? ["--flat-playlist", "--skip-download", "--dump-json", "--encoding", "utf-8"]
+        : [
+            "--match-filters",
+            "!is_live & duration <= 1800",
+            "--max-filesize",
+            "80M",
+            "-f",
+            sc
+              ? "bestaudio[ext=mp3][protocol^=http]/bestaudio[ext=m4a][protocol^=http]/bestaudio"
+              : "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio",
+            "-o",
+            "-",
+          ]),
       "--",
-      "https://www.youtube.com/watch?v=" + id,
+      input,
     ],
     { windowsHide: true, stdio: ["ignore", "pipe", "pipe"] },
   );
@@ -70,13 +101,16 @@ module.exports = async function audio(req, res, id) {
     problem = why;
     proc.kill();
   };
-  const timeout = setTimeout(() => cancel("Se agotó el tiempo de descarga."), 180000);
+  const timeout = setTimeout(
+    () => cancel("Se agotó el tiempo de descarga."),
+    search ? 35000 : 180000,
+  );
   res.on("close", () => {
     if (!res.writableEnded) cancel("Cancelado");
   });
   proc.stdout.on("data", (d) => {
     size += d.length;
-    if (size > 80 * 1024 * 1024) cancel("El audio supera 80 MB.");
+    if (size > (search ? 4 : 80) * 1024 * 1024) cancel("El audio supera 80 MB.");
     else chunks.push(d);
   });
   proc.stderr.on("data", (d) => {
@@ -90,6 +124,45 @@ module.exports = async function audio(req, res, id) {
     clearTimeout(timeout);
     if (res.destroyed) return;
     if (problem) return fail(502, problem);
+    if (search) {
+      if (code !== 0 && !size)
+        return fail(502, "La plataforma no ha respondido. Prueba otra búsqueda o pega el enlace.");
+      const results = [];
+      for (const line of Buffer.concat(chunks).toString("utf8").split("\n")) {
+        if (!line.trim()) continue;
+        try {
+          const data = JSON.parse(line);
+          if (data.is_live || data.live_status === "is_live") continue;
+          let url;
+          if (source === "youtube" && /^[-\w]{11}$/.test(data.id))
+            url = "https://www.youtube.com/watch?v=" + data.id;
+          if (
+            source === "soundcloud" &&
+            data.webpage_url?.startsWith("https://soundcloud.com/") &&
+            soundPath.test(data.webpage_url.slice(23))
+          )
+            url = data.webpage_url;
+          if (url)
+            results.push({
+              url,
+              title: String(data.title || "").slice(0, 240),
+              channel: String(data.uploader || data.channel || "").slice(0, 120),
+              duration: Number(data.duration) || 0,
+            });
+        } catch {}
+      }
+      return res
+        .writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" })
+        .end(
+          JSON.stringify(
+            results
+              .sort((a, b) => Number(a.duration > 1800) - Number(b.duration > 1800))
+              .slice(0, 8),
+          ),
+        );
+    }
+    if (sc && (code !== 0 || !size))
+      return fail(422, "SoundCloud no ofrece un archivo de audio compatible para esta canción.");
     if (code !== 0 || !size) {
       let error = "YouTube no ha facilitado el audio. Puedes importar el archivo local.";
       if (/sign in|private|members.only/i.test(detail))
