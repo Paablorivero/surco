@@ -47,9 +47,7 @@ function render() {
       parts.map((x) => "<option>" + x + "</option>").join("") +
       '</select><button aria-label="Silenciar">' +
       icon(t.mute ? "volume-x" : "volume-2") +
-      '</button><input aria-label="Nivel de pista" type="range" max="150" value="' +
-      t.vol +
-      '"></div></div><div class="wave"><canvas></canvas></div>';
+      '</button><input aria-label="Nivel de pista" type="range" max="150"></div></div><div class="wave"><canvas></canvas></div>';
     el.append(r);
     let q = (s) => r.querySelector(s);
     q(".dot").textContent = String(i + 1).padStart(2, "0");
@@ -66,6 +64,7 @@ function render() {
         stop();
         await separate(t, e.target.selectedIndex);
       });
+    q("input").value = t.vol;
     paintFader(q("input"));
     q("input").oninput = (e) => {
       t.vol = +e.target.value;
@@ -92,16 +91,14 @@ function render() {
 function editTrack(t) {
   modal(
     t.name,
-    '<label>Inicio en segundos<input id="offset" type="number" min="0" max="600" step=".1" value="' +
-      t.offset +
-      '"></label><label>Semitonos<input type="number" min="-12" max="12" id="pitch" value="' +
-      t.pitch +
-      '"></label><label>Filtro y compresión vocal<input type="checkbox" id="fx" ' +
+    '<label>Inicio en segundos<input id="offset" type="number" min="0" max="600" step=".1"></label><label>Semitonos<input type="number" min="-12" max="12" id="pitch"></label><label>Filtro y compresión vocal<input type="checkbox" id="fx" ' +
       (t.fx ? "checked" : "") +
       '></label><button id="match" class="line">' +
       icon("music") +
       'Estimar tono con otra pista</button><button id="save" class="dark">Aplicar cambios</button><button id="remove">Eliminar pista</button>',
   );
+  $("offset").value = t.offset;
+  $("pitch").value = t.pitch;
   $("body").insertAdjacentHTML(
     "beforeend",
     '<button class="line" id="splitThis">' + icon("split") + "Separar en pistas</button>",

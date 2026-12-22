@@ -24,6 +24,10 @@ function openEditor() {
   render();
   window.scrollTo(0, 0);
 }
+function sessionNumber(value, min, max, fallback) {
+  const n = typeof value === "string" && value.trim() ? Number(value) : value;
+  return Number.isFinite(n) ? clamp(n, min, max) : fallback;
+}
 async function restore(record) {
   if (busy || saving) return;
   busy = true;
@@ -33,7 +37,20 @@ async function restore(record) {
     for (const item of record.tracks) {
       let original = await decode(item.original),
         base = item.base ? await decode(item.base) : original;
-      next.push({ ...item, original, base, audio: shifted(base, item.pitch) });
+      const pitch = sessionNumber(item.pitch, -12, 12, 0);
+      next.push({
+        original,
+        base,
+        pitch,
+        audio: shifted(base, pitch),
+        name: typeof item.name === "string" ? item.name : "Pista",
+        vol: sessionNumber(item.vol, 0, 150, 80),
+        offset: sessionNumber(item.offset, 0, 600, 0),
+        part: Number.isInteger(item.part) && parts[item.part] ? item.part : 0,
+        mute: item.mute === true,
+        voice: item.voice === true,
+        fx: item.fx === true,
+      });
     }
     reset();
     projectInfo = infoFor(record);
@@ -42,7 +59,7 @@ async function restore(record) {
     demo = record.demo;
     mode(record.createdMode);
     $("title").textContent = record.title;
-    $("master").value = record.master;
+    $("master").value = sessionNumber(record.master, 0, 100, 85);
     loop = record.loop;
     historyLines = record.historyLines;
     conversation();

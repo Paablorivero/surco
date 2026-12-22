@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node server/index.cjs --ia",
     "start:lan": "node server/index.cjs --red",
-    "build": "node scripts/build-web.cjs"
+    "build": "node scripts/build-web.cjs",
+    "test": "node tests/security.test.cjs",
+    "audit:vendor": "npm --prefix audit audit"
   }
 }

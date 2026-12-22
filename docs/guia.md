@@ -41,7 +41,7 @@ Abre Surco en http://127.0.0.1:4267 desde el ordenador. En Importar, guarda un e
 
 Usa únicamente vídeos propios o autorizados para descarga. El servicio local solicita el audio público a YouTube. No usa cuentas ni cookies de sesión. Quedan fuera los directos, los vídeos de más de 30 minutos, las fuentes de audio de más de 80 MB y los vídeos que exijan identificación. La disponibilidad puede cambiar. La descarga está desactivada desde otros dispositivos de la red. El WAV puede ocupar bastante más que el original.
 
-La utilidad para Windows en tools/yt-dlp.exe procede de https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12 . Consulta su licencia y componentes en https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE . Si YouTube cambia sus formatos, puede ser necesario actualizar esa utilidad.
+La utilidad para Windows en tools/yt-dlp.exe procede de https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12 . Consulta su licencia y componentes en https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE . Surco comprueba el SHA-256 de la versión admitida antes de ejecutarla. Consulta la [guía de seguridad](seguridad.md) antes de cambiarla.
 
 ## Sesiones y separación
 

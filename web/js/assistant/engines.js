@@ -5,6 +5,11 @@ async function request(path, data) {
       headers: { "X-Surco": "1", ...(form ? {} : { "Content-Type": "application/json" }) },
       body: form ? data : JSON.stringify(data),
     });
+  if (path === "release_task" && r.status === 503)
+    throw Error("Revisa ACE-Step y la carpeta de salida SURCO_ACE_OUTPUT_DIR del servidor.");
+  if (path.startsWith("v1/audio") && r.status === 403)
+    throw Error("Comprueba que ACE-Step guardó el audio en la carpeta de salida configurada.");
+  if (r.status === 413) throw Error("La solicitud es demasiado grande. Acorta la referencia o la indicación.");
   if (!r.ok) throw Error("Motor no disponible. Revisa la guía y el servidor local de IA.");
   return r;
 }

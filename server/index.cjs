@@ -2,6 +2,12 @@ const http = require("node:http"),
   fs = require("node:fs"),
   path = require("node:path");
 const webRoot = path.resolve(__dirname, "../web");
+// La página estática y el servidor comparten la misma política.
+const documentPolicy = fs
+  .readFileSync(path.join(webRoot, "index.html"), "utf8")
+  .match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i)[1];
+const workerPolicy =
+  "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co";
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -10,7 +16,7 @@ const contentTypes = {
   ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
   ".png": "image/png",
-  ".webmanifest":"application/manifest+json",
+  ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
   ".wasm": "application/wasm",
 };
@@ -20,8 +26,17 @@ http
       const u = new URL(req.url, "http://localhost");
       res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
       res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      res.setHeader(
+        "Content-Security-Policy",
+        u.pathname === "/workers/demucs.js" || u.pathname.startsWith("/vendor/onnx/")
+          ? workerPolicy
+          : documentPolicy + "; frame-ancestors 'none'",
+      );
+      if (process.argv.includes("--red") && /^\/(ai|youtube)\//.test(u.pathname))
+        return res.writeHead(403).end();
       if (u.pathname.startsWith("/youtube/"))
-        return require("./youtube.cjs")(req, res, u.pathname.slice(9));
+        return await require("./youtube.cjs")(req, res, u.pathname.slice(9));
       if (u.pathname.startsWith("/ai/")) return await require("./ai.cjs")(req, res, u);
       const asset = u.pathname === "/" ? "index.html" : u.pathname.slice(1);
       const model = asset === "model.onnx";
@@ -47,6 +62,10 @@ http
     process.argv.includes("--red") ? 4268 : 4267,
     process.argv.includes("--red") ? "0.0.0.0" : "127.0.0.1",
     () => {
+      if (process.argv.includes("--red"))
+        console.warn(
+          "AVISO: acceso sin autenticación para toda la red. Usa solo wifi privada de confianza. IA y YouTube desactivados.",
+        );
       console.log("Surco http://127.0.0.1:" + (process.argv.includes("--red") ? 4268 : 4267));
       if (process.argv.includes("--red"))
         for (let a of Object.values(require("node:os").networkInterfaces()).flat())

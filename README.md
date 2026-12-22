@@ -37,7 +37,7 @@ Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar d
 
 ## Arranque local
 
-Necesitas Git, [Node.js 22 o superior](https://nodejs.org/) y acceso a este repositorio privado. El cliente incluye sus bibliotecas y el servidor usa los módulos estándar de Node.js.
+Necesitas Git, [Node.js 22 o superior](https://nodejs.org/) para trabajar con este repositorio público. El cliente incluye sus bibliotecas y el servidor usa los módulos estándar de Node.js.
 
 ```sh
 git clone https://github.com/Paablorivero/surco.git
@@ -50,8 +50,21 @@ Abre [Surco en el ordenador](http://127.0.0.1:4267) y mantén la terminal abiert
 | Comando | Uso |
 | --- | --- |
 | `npm start` | Abre el servidor local en el puerto `4267` con los conectores de escritorio habilitados. |
-| `npm run start:lan` | Sirve la app en el puerto `4268`. Conecta el móvil a la misma red wifi privada y abre la dirección que aparece en la terminal. En Windows puedes usar [Movil.cmd](Movil.cmd). |
+| `npm run start:lan` | Sirve la app en todas las interfaces, sin autenticación, en el puerto `4268`. Úsalo solo en redes privadas de confianza. Conecta el móvil a la misma red wifi privada y abre la dirección que aparece en la terminal. En Windows puedes usar [Movil.cmd](Movil.cmd). |
 | `npm run build` | Genera el sitio estático en `dist/`. Publica el contenido de esa carpeta en un servidor HTTPS. |
+
+## Seguridad e integridad
+
+Surco verifica estos archivos antes de usarlos. Si una nueva versión cambia el hash, consulta la [guía de seguridad](docs/seguridad.md) antes de actualizar la referencia.
+
+| Archivo | SHA-256 |
+| --- | --- |
+| [HTDemucs ONNX](https://huggingface.co/timcsy/demucs-web-onnx/blob/main/htdemucs_embedded.onnx) | `e5e425c17683f163a472462eb5f5a4ffcd11c31858d57fbd0833b012d8b88077` |
+| [yt-dlp.exe 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) | `4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6` |
+
+En el modo de red, los conectores locales de IA y descarga quedan desactivados. Para separar pistas con Demucs, abre la versión HTTPS o el servidor local en `127.0.0.1`. En una IP de la wifi por HTTP puede faltar la verificación criptográfica del navegador.
+
+Consulta las [versiones y cambios de las bibliotecas](docs/seguridad.md#bibliotecas) y ejecuta `npm run audit:vendor` para revisar sus dependencias.
 
 ## Funciones y requisitos
 
@@ -61,9 +74,9 @@ La mezcla, el secuenciador y la exportación se ejecutan en el navegador. Los mo
 | --- | --- | --- |
 | **Demucs** | Web y escritorio | La primera separación descarga [HTDemucs ONNX](https://huggingface.co/timcsy/demucs-web-onnx), unos 181 MB. Para usarlo sin conexión desde el servidor local, guarda el modelo en `models/model.onnx`. |
 | **Referencias** | Web y escritorio | Guarda enlaces de YouTube, Spotify y SoundCloud. Organízalos con carpetas, favoritos y notas. YouTube proporciona el título, el canal y la miniatura cuando están disponibles. |
-| **Descarga de YouTube** | Windows con `npm start` | Coloca [yt-dlp.exe](https://github.com/yt-dlp/yt-dlp/releases) en `tools/yt-dlp.exe`. Usa vídeos propios o autorizados para descarga. |
+| **Descarga de YouTube** | Windows con `npm start` | Coloca [yt-dlp.exe 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) en `tools/yt-dlp.exe`. Usa vídeos propios o autorizados para descarga. |
 | **Ollama** · experimental | Escritorio con `npm start` | Ejecuta `ollama pull qwen2.5:3b` y activa el servicio en el puerto `11434` para interpretar instrucciones de mezcla. |
-| **ACE-Step 1.5** · experimental | Escritorio con `npm start` | Activa la [API local de ACE-Step](https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/API.md) en el puerto `8001` para generar instrumentales de 30 segundos. |
+| **ACE-Step 1.5** · experimental | Escritorio con `npm start` | Define `SURCO_ACE_OUTPUT_DIR` con la ruta absoluta de la carpeta de salida antes de arrancar Surco. Activa la [API local de ACE-Step](https://github.com/ACE-Music/ACE-Step-1.5/blob/main/docs/en/API.md) en el puerto `8001` para generar instrumentales de 30 segundos. |
 
 Crea las carpetas `models/` y `tools/` cuando instales los componentes correspondientes. La [guía de uso](docs/guia.md) detalla cómo enviar una pista de referencia al generador y qué datos recibe cada servicio.
 

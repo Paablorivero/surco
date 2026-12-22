@@ -1,7 +1,16 @@
 const { spawn } = require("node:child_process");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
+const { createReadStream } = require("node:fs");
+const binary = path.join(__dirname, "..", "tools", "yt-dlp.exe");
+const sha256 = "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6";
+async function verified() {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(binary)) hash.update(chunk);
+  return hash.digest("hex") === sha256;
+}
 let running = false;
-module.exports = function audio(req, res, id) {
+module.exports = async function audio(req, res, id) {
   function fail(code, error) {
     if (res.destroyed || res.writableEnded) return;
     res
@@ -19,8 +28,15 @@ module.exports = function audio(req, res, id) {
     return fail(403, "Abre Surco en el ordenador desde 127.0.0.1 para descargar.");
   if (running) return fail(409, "Hay una descarga en curso.");
   running = true;
+  if (!(await verified().catch(() => false)) || res.destroyed) {
+    running = false;
+    return fail(
+      503,
+      "Falta tools/yt-dlp.exe o su SHA-256 no coincide con la versión admitida. Consulta el README.",
+    );
+  }
   const proc = spawn(
-    path.join(__dirname, "..", "tools", "yt-dlp.exe"),
+    binary,
     [
       "--ignore-config",
       "--no-cache-dir",
@@ -67,7 +83,7 @@ module.exports = function audio(req, res, id) {
     detail = (detail + d).slice(-4096);
   });
   proc.on("error", () => {
-    problem = "No se pudo iniciar yt-dlp. Comprueba la carpeta lib.";
+    problem = "No se pudo iniciar yt-dlp. Comprueba la carpeta tools.";
   });
   proc.on("close", (code) => {
     running = false;
