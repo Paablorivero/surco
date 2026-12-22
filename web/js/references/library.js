@@ -241,10 +241,6 @@ function drawRefFolders() {
     button.append(number);
     button.setAttribute("aria-pressed", refFilter === key);
     rail.append(button);
-    if (key === refFilter && innerWidth <= 940)
-      requestAnimationFrame(() => {
-        rail.scrollLeft = Math.max(0, button.offsetLeft - rail.offsetLeft - 12);
-      });
   }
   item("all", "library", "Todas");
   item("stars", "star", "Favoritas");
@@ -380,11 +376,26 @@ function showLinks() {
   if (refFilter.startsWith("f:"))
     $("refScope").append(refButton("pencil", "Editar carpeta", () => refEditor(null, true)));
   list.replaceChildren();
-  if (!found.length)
-    list.textContent =
-      refQuery || refSource
-        ? "No hay coincidencias."
-        : "Guarda un enlace arriba para añadirlo aquí.";
+  if (!found.length) {
+    const empty = document.createElement("div");
+    empty.className = "refEmpty";
+    const searching = refQuery || refSource;
+    const favorite = refFilter === "stars";
+    const title = searching ? "Sin coincidencias" : favorite ? "Sin favoritas" : "Tu colección";
+    const hint = searching
+      ? "Prueba con otro título o cambia la plataforma."
+      : favorite
+        ? "Marca una referencia con la estrella para verla aquí."
+        : "Pega un enlace arriba para guardar una canción y organizarla por carpetas.";
+    empty.innerHTML =
+      icon(searching ? "search" : favorite ? "star" : "disc-3") +
+      "<strong>" +
+      title +
+      "</strong><p>" +
+      hint +
+      "</p>";
+    list.append(empty);
+  }
   for (const r of found) {
     const row = document.createElement("article");
     row.className = "ref";

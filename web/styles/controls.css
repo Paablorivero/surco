@@ -558,10 +558,6 @@ dialog form button:hover {
   }
   #studio select::picker(select) {
     min-width: 172px;
-    --surface: #292a28;
-    --ink: #f7f8f2;
-    --hover: #41423f;
-    --soft: #383937;
   }
   select option {
     padding: 10px 12px;

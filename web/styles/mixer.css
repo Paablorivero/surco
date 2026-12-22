@@ -1,0 +1,240 @@
+/* Mesa y controles */
+#workspace main,
+#studio,
+#tracks {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+#studio .bar,
+#studio .foot {
+  background: var(--surface);
+  color: var(--ink);
+}
+#studio .row,
+#studio .info,
+#studio .master {
+  border-color: var(--stroke);
+}
+#studio .row:not(:first-child) {
+  --c: color-mix(in srgb, var(--tone) 55%, #161615);
+}
+.night #studio .row:not(:first-child) {
+  --c: var(--tone);
+}
+#studio .info {
+  background: var(--surface);
+  border-left: 3px solid var(--c);
+}
+#studio .name .dot {
+  display: block;
+  background: none;
+  color: var(--c);
+  font: bold 12px/1 monospace;
+  width: auto;
+  height: auto;
+}
+#studio .name span {
+  letter-spacing: -0.02em;
+}
+#studio .info :is(.name, .tools) button,
+#studio :is(.count, .ruler, output span, #status) {
+  color: var(--muted);
+}
+#studio .ruler,
+#studio .wave {
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+}
+#studio .wave canvas {
+  height: 88%;
+  top: 6%;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+body:not(.night) #studio .wave canvas {
+  filter: brightness(0.62) saturate(1.35);
+}
+#studio #cursor {
+  background: var(--ink);
+}
+#studio #cursor:before {
+  border-top-color: var(--ink);
+}
+#studio .tools select {
+  background-color: var(--soft);
+  color: var(--ink);
+  border: 0;
+}
+#studio .tools select:hover {
+  background-color: var(--hover);
+}
+#studio .tools select:open {
+  background: var(--tone);
+  color: #141414;
+}
+#studio .tools select::picker(select) {
+  background: var(--surface);
+  color: var(--ink);
+}
+#studio input[type="range"] {
+  --fader: var(--c, var(--ink));
+  background-image: linear-gradient(
+    to right,
+    var(--fader) 0 var(--level, 50%),
+    var(--stroke) var(--level, 50%) 100%
+  );
+}
+#studio input[type="range"]::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--surface);
+  height: 16px;
+  width: 8px;
+}
+#studio .foot button {
+  color: var(--ink);
+}
+#studio :is(.foot, .bar, .name, .tools) button:hover:not(#play, #assistantToggle, #bounce) {
+  background: var(--hover);
+  color: var(--ink);
+}
+#studio .info .tools button[aria-pressed="true"],
+#studio #loop.on {
+  color: var(--contrast);
+  background: var(--selected);
+}
+#studio #assistantToggle,
+#studio #bounce {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ai-open #studio #assistantToggle,
+#studio #assistantToggle:hover,
+#studio .bar #bounce:hover {
+  background: var(--accent);
+  color: #111;
+}
+#studio :is(button, input, select):focus-visible {
+  outline-color: var(--ink);
+}
+#studio #empty {
+  color: var(--muted);
+  background: repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 6.25%);
+  line-height: 1.55;
+}
+#studio #empty:before,
+.assistant #conversation:empty:before {
+  content: "";
+  display: block;
+  width: 94px;
+  height: 40px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px);
+  clip-path: polygon(
+    0 42%,
+    10% 27%,
+    15% 50%,
+    23% 10%,
+    30% 31%,
+    39% 0,
+    48% 45%,
+    56% 20%,
+    66% 40%,
+    80% 6%,
+    86% 30%,
+    100% 42%,
+    100% 58%,
+    86% 70%,
+    80% 94%,
+    66% 60%,
+    56% 80%,
+    48% 55%,
+    39% 100%,
+    30% 69%,
+    23% 90%,
+    15% 50%,
+    10% 73%,
+    0 58%
+  );
+}
+#studio #drop {
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: var(--cut);
+  font: italic 700 24px/1 var(--display);
+  padding: 16px 24px;
+  gap: 26px;
+  letter-spacing: 0.01em;
+}
+
+#studio #drop:hover {
+  background: var(--accent);
+  color: #111;
+}
+#empty span {
+  max-width: 31ch;
+}
+/* Asistente */
+#workspace .aiTitle small {
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 12px monospace;
+}
+#workspace .aiTitle small:before {
+  content: "";
+  width: 22px;
+  height: 15px;
+  transform: skewX(-18deg);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 8px);
+}
+#workspace .prompthead strong {
+  font-size: clamp(31px, 2.4vw, 36px);
+}
+#workspace #conversation:empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 120px;
+}
+.assistant #conversation:empty:before {
+  width: 64px;
+  height: 27px;
+  flex-shrink: 0;
+}
+#workspace #conversation p {
+  border: 0;
+  border-left: 3px solid var(--accent);
+}
+#workspace #conversation p:nth-child(even) {
+  border-color: var(--stroke);
+}
+#workspace #chips {
+  gap: 0 14px;
+}
+#workspace #chips button {
+  background: none;
+  border-top: 1px solid var(--stroke);
+  padding-inline: 1px;
+  gap: 5px;
+}
+#workspace #chips button:hover {
+  color: var(--contrast);
+}
+#workspace #chips button:after {
+  color: var(--contrast);
+}
+#workspace .entry {
+  background: var(--soft);
+  border: 0;
+  border-top: 2px solid var(--muted);
+  padding: 0;
+}
+#workspace .entry:focus-within {
+  border-color: var(--accent);
+}
+#workspace .entry textarea {
+  padding: 14px;
+  line-height: 1.4;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+}

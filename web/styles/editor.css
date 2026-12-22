@@ -343,7 +343,7 @@ canvas {
   min-height: 100px;
 }
 #conversation:empty:after {
-  content: "Escribe una indicación o elige una sugerencia. El motor seleccionado determina cómo se aplica a la sesión.";
+  content: "Escribe lo que quieres escuchar o prueba una de las sugerencias de abajo.";
   color: var(--muted);
   line-height: 1.55;
 }

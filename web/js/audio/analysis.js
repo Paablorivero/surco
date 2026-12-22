@@ -16,11 +16,11 @@ $("tips").onclick = () =>
       db = (v) => (20 * Math.log10(v || 0.000001)).toFixed(1);
     modal(
       "Análisis de la mezcla",
-      "Pico estimado de canal izquierdo · " +
+      '<p>Canal izquierdo</p><dl class="levels"><div><dt>Pico estimado</dt><dd>' +
         db(peak) +
-        " dBFS<br>Nivel RMS · " +
+        " dBFS</dd></div><div><dt>Nivel RMS</dt><dd>" +
         db(rms) +
-        " dBFS<p>" +
+        " dBFS</dd></div></dl><p>" +
         (peak > 0.94
           ? "Baja el volumen general para dejar margen."
           : rms < 0.06

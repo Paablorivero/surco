@@ -17,7 +17,7 @@ function wave(c, t) {
     peaks.push(v);
     max = Math.max(max, v);
   }
-  g.fillStyle = getComputedStyle(c).getPropertyValue("--c");
+  g.fillStyle = getComputedStyle(c).getPropertyValue("--tone");
   peaks.forEach((v, i) => {
     let y = 1 + 74 * (v / max) ** 0.68;
     g.fillRect(i * 4, 80 - y, 3, 2 * y);
@@ -25,19 +25,21 @@ function wave(c, t) {
 }
 function render() {
   $("empty").hidden = !!tracks.length;
+  $("tracks").hidden = !tracks.length;
   let el = $("tracks"),
     D = duration();
   pos = Math.min(pos, D);
   el.innerHTML =
     '<div class="row"><div class="count">' +
     tracks.length +
-    ' PISTAS</div><div class="ruler">' +
+    (tracks.length === 1 ? " PISTA" : " PISTAS") +
+    '</div><div class="ruler">' +
     Array.from({ length: 9 }, (_, i) => "<span>" + fmt((i * D) / 8) + "</span>").join("") +
     '</div></div><div id="cursor"></div>';
   tracks.forEach((t, i) => {
     let r = document.createElement("div");
     r.className = "row";
-    r.style.setProperty("--c", colors[i % colors.length]);
+    r.style.setProperty("--tone", colors[i % colors.length]);
     r.innerHTML =
       '<div class="info"><div class="name"><div class="dot"></div><span></span><button aria-label="Editar pista">' +
       icon("ellipsis") +
@@ -50,7 +52,11 @@ function render() {
       '"></div></div><div class="wave"><canvas></canvas></div>';
     el.append(r);
     let q = (s) => r.querySelector(s);
+    q(".dot").textContent = String(i + 1).padStart(2, "0");
     q("span").textContent = t.name;
+    q("span").title = t.name;
+    q(".name button").setAttribute("aria-label", "Editar pista " + t.name);
+    q("input").setAttribute("aria-label", "Volumen de " + t.name);
     q(".tools button").setAttribute("aria-pressed", String(t.mute));
     q(".tools button").setAttribute("aria-label", t.mute ? "Activar sonido" : "Silenciar");
     q("select").title = "Parte de la pista · " + t.name;
@@ -92,12 +98,15 @@ function editTrack(t) {
       t.pitch +
       '"></label><label>Filtro y compresión vocal<input type="checkbox" id="fx" ' +
       (t.fx ? "checked" : "") +
-      '></label><button id="match" class="line">Estimar tono con otra pista</button><button id="save" class="dark">Aplicar cambios</button><button id="remove">Eliminar pista</button>',
+      '></label><button id="match" class="line">' +
+      icon("music") +
+      'Estimar tono con otra pista</button><button id="save" class="dark">Aplicar cambios</button><button id="remove">Eliminar pista</button>',
   );
   $("body").insertAdjacentHTML(
     "beforeend",
-    '<button class="line" id="splitThis">Separar en pistas</button>',
+    '<button class="line" id="splitThis">' + icon("split") + "Separar en pistas</button>",
   );
+  icons();
   $("splitThis").onclick = () => splitMenu(t);
   $("match").onclick = () => {
     let ref = tracks.find((x) => x !== t && !x.mute && !/ritmo/i.test(x.name));

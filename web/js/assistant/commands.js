@@ -18,7 +18,10 @@ function mode(v) {
     : ["Equilibrar niveles", "Resaltar voz", "Más graves", "Una tras otra"]) {
     let b = document.createElement("button");
     b.textContent = text;
-    b.onclick = () => ($("prompt").value = text);
+    b.onclick = () => {
+      $("prompt").value = text;
+      $("prompt").focus();
+    };
     $("chips").append(b);
   }
   icons();

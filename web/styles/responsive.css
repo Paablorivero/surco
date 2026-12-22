@@ -1,0 +1,87 @@
+/* Ajustes para pantallas compactas */
+@media (max-width: 740px) {
+  #workspace #mobilebar .theme {
+    font-size: 0;
+    gap: 0;
+    min-width: 42px;
+  }
+  #workspace #mobilebar #refShortcut {
+    margin-left: auto;
+    min-width: 42px;
+  }
+  #studio .bar #bounce {
+    background: none;
+    color: var(--ink);
+  }
+  #studio .name {
+    gap: 5px;
+  }
+  #studio .name .dot {
+    font-size: 10px;
+  }
+  #studio .name span {
+    font-size: 14px;
+  }
+  #studio .info {
+    padding: 7px;
+  }
+  #studio .tools {
+    margin-top: 3px;
+  }
+  #studio .bar button:not(#play) {
+    min-width: 36px;
+  }
+  #workspace #mobilebar .categories button {
+    font-size: 16px;
+  }
+  #modal h2 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 375px) {
+  #studio .bar button:not(#play) {
+    min-width: 29px;
+  }
+  #workspace #views button {
+    font-size: 14px;
+    padding-inline: 0;
+  }
+}
+
+#workspace #mobilebar #createTab.active {
+  box-shadow: inset 0 -3px #ad87ff;
+}
+#workspace #mobilebar #createTab.active svg {
+  color: #9464f0;
+}
+#studio #cursor {
+  z-index: 1;
+}
+@media (min-width: 741px) and (max-width: 900px) {
+  #workspace #mobilebar .theme {
+    font-size: 0;
+    gap: 0;
+  }
+  #workspace .topline #clear span {
+    display: none;
+  }
+  #workspace .topline h1 {
+    font-size: 20px;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1220px) {
+  .ai-open #workspace .topline .right span,
+  .ai-open #studio #split span {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .ai-open #workspace .assistant {
+    box-shadow: -10px 0 40px #0004;
+  }
+}
+@media (max-width: 375px) {
+  #tracks .ruler span:not(:nth-child(4n + 1)) {
+    display: none;
+  }
+}

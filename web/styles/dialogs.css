@@ -1,0 +1,108 @@
+/* Paneles y formularios */
+#modal {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+}
+#modal::backdrop {
+  background: #090908bb;
+  backdrop-filter: blur(4px);
+}
+#modal h2:before {
+  width: 22px;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 8px);
+}
+#modal h2 {
+  font-size: 34px;
+}
+#modal form button,
+#workspace #closeAI {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--stroke);
+}
+#modal form button:hover,
+#workspace #closeAI:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+#modal #body > button:is(#match, #splitThis, #mp3, #wav) {
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+}
+#modal #body > button:is(#match, #splitThis) {
+  margin: 0;
+  border-top: 1px solid var(--stroke);
+  background: transparent;
+  padding-inline: 0;
+}
+#modal #body > button:is(#match, #splitThis):hover {
+  color: var(--contrast);
+}
+#modal #body > button:is(#mp3, #wav):after {
+  margin-left: auto;
+}
+#modal #body > button:is(#save, #mp3) {
+  background: var(--accent);
+  color: #111;
+}
+#modal #body > button:is(#save, #mp3):hover {
+  background: #ff845d;
+}
+#modal #body > #remove {
+  margin: 0;
+  font-size: 14px;
+}
+#modal label {
+  line-height: 1.35;
+}
+#modal :is(input, select, textarea),
+#workspace #engine {
+  border-bottom-width: 1px;
+}
+#modal #body > button:focus-visible,
+#workspace .entry #apply:focus-visible,
+#studio #drop:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+#modal #body p {
+  line-height: 1.55;
+}
+#modal .levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#modal .levels div {
+  padding: 12px;
+  background: var(--soft);
+  border-top: 2px solid var(--accent);
+}
+#modal .levels dt {
+  color: var(--muted);
+  font: 12px monospace;
+  text-transform: uppercase;
+}
+#modal .levels dd {
+  margin: 6px 0 0;
+  font: 700 clamp(20px, 6vw, 28px) var(--display);
+}
+#modal #estimate {
+  font: 13px/1.5 monospace;
+}
+#modal .guide strong {
+  display: block;
+  color: var(--ink);
+  font: 700 19px var(--display);
+  text-transform: uppercase;
+}
+#modal .guide p + p {
+  border-top: 1px solid var(--stroke);
+  padding-top: 12px;
+}

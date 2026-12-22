@@ -314,7 +314,13 @@ body:not(.editing) #workspace #mobilebar {
   inset: 0 0 0 17%;
   z-index: -1;
   background:
-    linear-gradient(90deg, #121110 0%, rgba(18, 17, 16, 0.91) 12%, transparent 55%),
+    linear-gradient(
+      90deg,
+      #121110 0%,
+      rgba(18, 17, 16, 0.91) 16%,
+      rgba(18, 17, 16, 0.48) 37%,
+      transparent 62%
+    ),
     var(--art) center right / cover no-repeat;
 }
 #catalogue #collection {

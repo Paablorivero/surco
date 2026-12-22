@@ -21,6 +21,9 @@
     <link rel="stylesheet" href="styles/controls.css" />
     <link rel="stylesheet" href="styles/references.css" />
     <link rel="stylesheet" href="styles/identity.css" />
+    <link rel="stylesheet" href="styles/mixer.css" />
+    <link rel="stylesheet" href="styles/dialogs.css" />
+    <link rel="stylesheet" href="styles/responsive.css" />
   </head>
   <body class="landing">
     <header>
@@ -54,7 +57,7 @@
     <div id="cover">
       <div class="art" aria-hidden="true">
         <div class="disc">
-          <div class="label">
+          <div class="label"><span class="press">SURCO &nbsp; / &nbsp; 33 ⅓ RPM</span>
             <svg
               width="48"
               height="38"
@@ -90,7 +93,7 @@
     </div>
     <div id="workspace">
       <div id="mobilebar">
-        <button id="menu"><i data-lucide="menu"></i></button>
+        <button id="menu" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
         <a href="#inicio">
           <div class="brand">
             <svg
@@ -150,7 +153,7 @@
               surco
             </div>
           </a>
-          <button id="fold"><i data-lucide="panel-left"></i></button>
+          <button id="fold" aria-label="Cerrar menú"><i data-lucide="panel-left"></i></button>
         </div>
         <nav aria-label="Estudio">
           <small>ESTUDIO</small>
@@ -261,7 +264,7 @@
           </a>
           <button id="modeName"></button>
           <h1>
-            <span id="title" contenteditable="plaintext-only" spellcheck="false">Sesión</span>
+            <span id="title" aria-label="Nombre de la sesión" role="textbox" contenteditable="plaintext-only" spellcheck="false">Sesión</span>
             <button id="edit" aria-label="Renombrar"><i data-lucide="pencil"></i></button>
           </h1>
           <div class="right">
@@ -314,8 +317,8 @@
           </div>
           <div id="tracks"></div>
           <div id="empty">
-            <button id="drop">＋ Importar audio</button>
-            <span>Arrastra aquí una canción o crea una base con el asistente.</span>
+            <button id="drop">Importar audio<i data-lucide="plus"></i></button>
+            <span>Arrastra tu audio aquí o crea una base con el asistente.</span>
           </div>
           <div class="foot">
             <span id="status" role="status"></span>
@@ -346,7 +349,7 @@
           </div>
           <div id="conversation"></div>
           <div class="entry">
-            <textarea rows="2" id="prompt"></textarea>
+            <textarea aria-label="Indicación para el asistente" rows="2" id="prompt"></textarea>
             <button class="dark" id="apply"></button>
           </div>
           <div id="chips"></div>
