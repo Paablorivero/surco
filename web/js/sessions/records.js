@@ -71,9 +71,9 @@ function drawRecords(list, visible) {
     const row = list.insertRow(),
       count = r.tracks.length;
     row.className = "sessionRow";
-    row.dataset.cover = String((r.number || 0) % 3);
+    row.dataset.cover = String((r.number || 0) % 6);
     row.classList.toggle("isEmpty", !count);
-    if (last === r.id && count) row.dataset.current = "";
+    if (!r.deletedAt && last === r.id && count) row.dataset.current = "";
     row.innerHTML =
       '<td class="issue"></td><td><button class="openRecord"><i class="sleeve" aria-hidden="true"></i><span></span></button></td><td class="waveCell"></td><td class="kind"><span></span></td><td class="tempo"></td><td class="trackCount"></td><td class="stamp"></td><td class="recordAction"><button class="fileRecord">' +
       icon("folder-cog") +
@@ -83,7 +83,13 @@ function drawRecords(list, visible) {
     name.querySelector("span").textContent = r.title;
     const open = name.firstChild;
     open.title = [r.title, r.genre, r.folder].filter(Boolean).join(" · ");
-    open.onclick = () => restore(r);
+    open.onclick = () => (r.deletedAt ? recordOptions(r) : restore(r));
+    if (row.hasAttribute("data-current")) {
+      const badge = document.createElement("small");
+      badge.textContent = "Última abierta";
+      badge.className = "lastOpened";
+      name.querySelector("span").append(badge);
+    }
     if (row.hasAttribute("data-current"))
       open.setAttribute("aria-label", r.title + " · Última sesión abierta");
     if (count && Array.isArray(r.peaks)) drawPreview(wave, r.peaks);
@@ -98,10 +104,14 @@ function drawRecords(list, visible) {
     bpm.textContent = r.bpm || "—";
     total.textContent = count || "Vacía";
     if (count) total.dataset.unit = count === 1 ? " pista" : " pistas";
-    stamp.textContent = Number.isFinite(r.time) ? date.format(r.time) : "—";
-    action.firstChild.setAttribute("aria-label", "Organizar " + r.title);
-    action.firstChild.title = "Organizar " + r.title;
-    action.firstChild.onclick = () => organizer(r);
+    const stampTime = r.deletedAt || r.time;
+    stamp.textContent = Number.isFinite(stampTime) ? date.format(stampTime) : "—";
+    action.firstChild.setAttribute(
+      "aria-label",
+      (r.deletedAt ? "Recuperar " : "Organizar ") + r.title,
+    );
+    action.firstChild.title = (r.deletedAt ? "Recuperar " : "Organizar ") + r.title;
+    action.firstChild.onclick = () => recordOptions(r);
     row.onclick = (e) => {
       if (!e.target.closest("button")) open.click();
     };

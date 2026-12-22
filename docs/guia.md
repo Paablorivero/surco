@@ -29,7 +29,7 @@ Ejecuta Movil.cmd en una red privada de confianza. Comparte la aplicación por H
 ## Primera mezcla
 
 1. Reproduce la demo o importa varias canciones a la vez. La primera importación sustituye las pistas de muestra. Al añadir voz se conserva la base.
-2. En cada selector Todo, elige la parte. Demucs estima bajo, voces, batería y otros. La instrumental resta las voces. Otros puede contener varios instrumentos juntos. Para combinar dos partes de la misma canción importa el archivo dos veces.
+2. En cada selector Todo, elige la parte. Demucs estima bajo, voces, batería y otros. La instrumental resta las voces. Otros puede contener varios instrumentos juntos. Para combinar dos partes, usa **Separar en pistas** y selecciona las dos.
 3. Pulsa los tres puntos para ajustar el inicio, transponer, filtrar o eliminar. Añadir voz activa un filtro de graves y compresión. La estimación compara la nota predominante con la primera pista activa que no se llame Ritmo. Revisa la sugerencia antes de aplicar. El cambio de tono es global y puede introducir artefactos.
 4. Prueba «equilibrar niveles», «una tras otra», «superponer», «sube pista 1 y baja pista 2». Las reglas operan sobre las partes ya seleccionadas. No sincronizan los golpes de canciones con distintos tempos.
 5. En Creación, prueba «house a 120 bpm sin bajo». El secuenciador sintetiza ocho compases. Toma la nota estimada de la primera pista activa que no sea de voz. Puedes silenciar la referencia después. 
@@ -79,6 +79,14 @@ La utilidad para Windows en tools/yt-dlp.exe procede de https://github.com/yt-dl
 
 Tras Comenzar elige Mezcla o Creación. Abre una sesión, crea una en blanco o usa la demo. Edita el nombre en la barra superior. Guarda con Guardar o Ctrl+S. Surco también guarda la sesión actual antes de cambiar de colección o crear otra. Las sesiones incluyen el audio, sus ajustes y el historial de indicaciones en IndexedDB, dentro de este navegador y dirección. No se sincronizan entre dispositivos. Borrar los datos del sitio borra los proyectos. Exporta una copia de tu mezcla para conservarla aparte.
 
-Pulsa Separar en pistas en la barra de transporte o en el menú de tres puntos de la canción. Al terminar aparecen cuatro pistas editables con la misma posición y la original queda silenciada. Guarda de nuevo para conservar el resultado. Para aislar una parte sin añadir pistas utiliza el selector Todo. La separación se ejecuta en segundo plano en ventanas solapadas de 7,8 segundos. Cancelar detiene el proceso y mantiene la pista de entrada. El modelo y las pistas finales siguen necesitando memoria, especialmente en canciones largas. La adaptación de demucs-web en web/vendor/demucs/processor.js evita ventanas innecesarias y libera los tensores de cada paso.
+Pulsa Separar en pistas en la barra de transporte o en el menú de tres puntos de la canción. Elige voces, bajo, batería u otros. La estimación indica el tamaño de las nuevas pistas en memoria, sin incluir Demucs. Activa Mono para reducirlo a la mitad. La original se silencia al terminar y el resultado se guarda automáticamente. Para aislar una parte sin añadir pistas utiliza el selector Todo. La separación se ejecuta en segundo plano en ventanas solapadas de 7,8 segundos. Cancelar detiene el proceso y mantiene la pista de entrada. El modelo y las pistas finales siguen necesitando memoria, especialmente en canciones largas. La adaptación de demucs-web en web/vendor/demucs/processor.js evita ventanas innecesarias y libera los tensores de cada paso.
 
 En Referencias puedes buscar por título, canal, carpeta o notas. Pulsa la estrella para marcar una favorita o la carpeta con engranaje para organizarla. Los títulos y canales de YouTube se consultan en YouTube y se guardan en este navegador. Las miniaturas y la reproducción requieren conexión. Las carpetas de referencias son independientes de las sesiones.
+
+## Biblioteca y copias editables
+
+Busca por título, ID, género, carpeta, modo o BPM. En el botón de organización de cada fila puedes duplicar, descargar una copia editable o mover la sesión a la papelera. Restaurar recupera el proyecto. Eliminar definitivamente libera su audio de este navegador tras confirmar.
+
+**Descargar .surco** recoge las pistas guardadas, sus ajustes y el historial del asistente en un solo archivo sin comprimir. Puede ocupar bastante más que un MP3. Guarda este archivo en otro dispositivo y selecciona **Abrir .surco** en la biblioteca de destino. La importación asigna un ID nuevo y conserva la sesión original. Es una copia manual, sin sincronización automática. La biblioteca de enlaces y las preferencias del navegador quedan fuera del archivo.
+
+**Proteger almacenamiento** pide al navegador conservar los datos cuando necesite liberar espacio. Puede rechazarlo. Si borras los datos del sitio o cambias de navegador, necesitarás la copia .surco.

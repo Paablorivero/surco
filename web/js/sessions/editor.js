@@ -92,7 +92,11 @@ async function library(v) {
   drawer(false);
   panel(false);
   page.classList.remove("editing");
-  if (category !== v) selectedFolder = null;
+  if (category !== v || inTrash) {
+    selectedFolder = null;
+    inTrash = false;
+    $("sessionSearch").value = "";
+  }
   category = v;
   sessionId = null;
   simpleMix = false;

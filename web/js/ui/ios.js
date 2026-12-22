@@ -14,7 +14,7 @@ async function offerIOSExport(blob, name) {
   const file = new File([blob], name, { type: blob.type });
   if (!nativeIOS && !navigator.canShare?.({ files: [file] })) return false;
   modal(
-    "Mezcla lista",
+    name.endsWith(".surco") ? "Proyecto listo" : "Mezcla lista",
     '<p id="fileName"></p><button class="orange full" id="shareAudio">Guardar o compartir</button>',
   );
   $("fileName").textContent = name;
@@ -27,7 +27,7 @@ async function offerIOSExport(blob, name) {
       $("modal").close();
     } catch (error) {
       if (error.name !== "AbortError")
-        $("fileName").textContent = "No se pudo compartir el audio. Vuelve a intentarlo.";
+        $("fileName").textContent = "No se pudo compartir el archivo. Vuelve a intentarlo.";
     } finally {
       button.disabled = false;
     }

@@ -106,3 +106,66 @@
   border-top: 1px solid var(--stroke);
   padding-top: 12px;
 }
+
+#modal #stemChoices {
+  border: 1px solid var(--stroke);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px;
+  margin: 12px 0;
+}
+#modal #stemChoices legend {
+  font: 600 14px Arial;
+  padding: 0 6px;
+}
+#modal #stemChoices label,
+#modal #monoOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin: 0;
+  padding: 6px;
+  min-height: 44px;
+  font: 600 15px/1.35 Arial;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+#modal #stemChoices label:has(:checked) {
+  background: var(--soft);
+}
+#modal #stemChoices input,
+#modal #monoOption input {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#modal :is(#stemChoices, #monoOption) input[type="checkbox"] {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--muted);
+  background: var(--paper);
+}
+#modal :is(#stemChoices, #monoOption) input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#modal :is(#stemChoices, #monoOption) input[type="checkbox"]:before {
+  display: none;
+}
+#modal :is(#stemChoices, #monoOption) input[type="checkbox"]:checked:before {
+  display: block;
+  transform: rotate(45deg) translate(-1px, -1px);
+  width: 5px;
+  height: 10px;
+  border: solid #0e0e0d;
+  border-width: 0 2px 2px 0;
+  background: transparent;
+}

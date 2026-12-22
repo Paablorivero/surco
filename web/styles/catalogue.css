@@ -594,3 +594,126 @@ body #modal :focus-visible {
     width: 15px;
   }
 }
+
+#catalogue #catalogTools,
+#catalogue .queryBox,
+#catalogue #storageFooter,
+#modal #recordTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#catalogue #catalogTools {
+  margin: 18px 0 0;
+  justify-content: space-between;
+}
+#catalogue .queryBox {
+  border: 1px solid var(--stroke);
+  padding-left: 12px;
+  gap: 6px;
+  max-width: 460px;
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+}
+#catalogue .queryBox svg {
+  width: 18px;
+  flex: none;
+}
+#catalogue #sessionSearch {
+  border: 0;
+  background: transparent;
+  height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 6px;
+  font: 15px Arial;
+  color: var(--ink);
+  border-radius: 0;
+}
+#catalogue #sessionSearch::placeholder {
+  color: var(--muted);
+}
+#sessionSearch::-webkit-search-cancel-button {
+  display: none;
+}
+#workspace #catalogue #catalogTools button,
+#workspace #catalogue #storageFooter button,
+#modal #recordTools button {
+  min-height: 44px;
+  min-width: 44px;
+  text-transform: none;
+  font: 600 14px Arial;
+  letter-spacing: 0;
+  color: var(--ink);
+  padding: 0 10px;
+}
+#workspace #catalogue #trashView,
+#modal #recordTools button {
+  border: 1px solid var(--stroke);
+  border-radius: 0;
+}
+#workspace #catalogue #trashView:is(:hover, [aria-pressed="true"]),
+#modal #recordTools button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+#workspace #catalogue #storageFooter {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 16px 0;
+  gap: 4px;
+}
+#workspace #catalogue #storageFooter #catalogNote {
+  margin: 0;
+  flex: 1 1 270px;
+}
+#workspace #catalogue #storageFooter button {
+  color: var(--muted);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#workspace #catalogue .folderBar {
+  margin-top: 5px;
+}
+#modal #recordTools {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+#modal #recordTools button {
+  flex: 1 1 122px;
+  margin: 0;
+}
+#recordRows .lastOpened {
+  display: block;
+  font: 13px Arial;
+  color: inherit;
+  margin-top: 3px;
+  letter-spacing: 0;
+}
+.sessionRow[data-cover="3"] .sleeve {
+  background: repeating-radial-gradient(ellipse at top, #f2ede4 0 2px, #0e0e0d 2px 6px);
+}
+.sessionRow[data-cover="4"] .sleeve {
+  background: repeating-linear-gradient(45deg, #0e0e0d 0 2px, #f2ede4 2px 5px);
+}
+.sessionRow[data-cover="5"] .sleeve {
+  background: repeating-conic-gradient(#f2ede4 0 25%, #0e0e0d 25% 50%) 0 0 / 14px 14px;
+}
+@media (max-width: 540px) {
+  #catalogue #catalogTools {
+    gap: 6px;
+  }
+  #catalogue #sessionSearch {
+    font-size: 16px;
+  }
+  #catalogue .queryBox {
+    padding-left: 7px;
+    gap: 2px;
+  }
+  #workspace #catalogue #trashView {
+    gap: 5px;
+    padding: 0 6px;
+  }
+}

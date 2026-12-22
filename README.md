@@ -31,7 +31,7 @@ Para probar Surco sin archivos propios, pulsa **Comenzar → Mezcla → Probar d
 | **Creación** | Abre **Nueva sesión** y escribe «Lo-fi a 80 BPM» en el **Secuenciador**. | Obtienes una base de ocho compases que puedes editar por pistas. |
 | **Creación** | Pulsa **Añadir voz** y abre los tres puntos de la pista. | Puedes ajustar el inicio, estimar el tono a partir de otra pista y cambiarlo en semitonos. |
 
-Surco guarda los cambios automáticamente en este navegador. **Guardar** lo hace al instante. **Exportar** genera un archivo estéreo a 44,1 kHz en WAV de 16 bits o MP3 de 192 kbps.
+Surco guarda los cambios automáticamente en este navegador. **Guardar** lo hace al instante. En la biblioteca, **Organizar → Descargar .surco** guarda una copia editable con audio e historial. **Abrir .surco** la recupera con un nuevo ID. **Exportar** genera un archivo estéreo a 44,1 kHz en WAV de 16 bits o MP3 de 192 kbps.
 
 > [!IMPORTANT]
 > Las sesiones y referencias se almacenan por navegador, dispositivo y dirección web. La versión alojada y el servidor local tienen bibliotecas independientes. Al borrar los datos del sitio se eliminan los proyectos guardados en ese navegador.

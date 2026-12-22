@@ -67,6 +67,7 @@ function drawLibrary() {
   if (view !== "all") {
     const groups = new Map((view === "folder" ? customFolders : []).map((x) => [x, 0]));
     for (const row of records) {
+      if (row.deletedAt) continue;
       const key = row[view] || "";
       groups.set(key, (groups.get(key) || 0) + 1);
     }
@@ -86,16 +87,18 @@ function drawLibrary() {
       area.append(btn);
     }
   }
-  let visible = records.filter(
-    (r) => selectedFolder === null || (r[view] || "") === selectedFolder,
-  );
+  const deleted = records.filter((r) => r.deletedAt);
+  let visible = records
+    .filter((r) => Boolean(r.deletedAt) === inTrash && matchRecord(r))
+    .filter((r) => selectedFolder === null || (r[view] || "") === selectedFolder);
   $("scope").firstElementChild.textContent =
     (selectedFolder !== null ? folderTitle(selectedFolder) + " / " : "") +
     visible.length +
     (visible.length === 1 ? " sesión" : " sesiones");
   $("unfilter").hidden = selectedFolder === null;
   drawRecords(list, visible);
-  drawQuickStart(visible.length === 0);
+  updateTools(deleted.length, visible.length);
+  drawQuickStart(!inTrash && !recordQuery() && visible.length === 0);
   icons();
 }
 for (let button of $("views").children)
@@ -194,7 +197,7 @@ function organizer(record) {
           tx = db.transaction("sessions", "readwrite"),
           store = tx.objectStore("sessions");
         const current = await readRequest(store.get(record.id));
-        if (!current) throw Error();
+        if (!current || revisionOf(current) !== revisionOf(record)) throw Error();
         store.put({ ...current, ...values, revision: uid() }, record.id);
         await finished(tx);
         selectedFolder = null;

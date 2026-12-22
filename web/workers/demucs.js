@@ -47,9 +47,15 @@ self.onmessage = async ({ data }) => {
       self.postMessage({ ready: true });
       return;
     }
-    const { left, right, targets } = data;
+    const { left, right, targets, mono } = data;
     const out = await processor.separate(left, right);
-    const result = targets.map((key) => [out[key].left, out[key].right]);
+    const result = targets.map((key) => {
+      const channels = out[key];
+      if (!mono) return [channels.left, channels.right];
+      for (let i = 0; i < channels.left.length; i++)
+        channels.left[i] = (channels.left[i] + channels.right[i]) * 0.5;
+      return [channels.left];
+    });
     self.postMessage(
       { result },
       result.flat().map((x) => x.buffer),

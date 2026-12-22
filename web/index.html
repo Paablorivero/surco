@@ -295,6 +295,23 @@
           </div>
         </div>
         <input type="file" id="startFiles" multiple accept="audio/*" hidden />
+        <div id="catalogTools">
+          <div class="queryBox">
+            <i data-lucide="search"></i
+            ><input
+              id="sessionSearch"
+              type="search"
+              aria-label="Buscar sesiones"
+              placeholder="Buscar sesiones"
+              title="Busca por título, género, carpeta, modo, ID o BPM"
+            /><button id="clearQuery" hidden aria-label="Borrar búsqueda">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <button id="trashView" aria-pressed="false">
+            <i data-lucide="trash-2"></i><span>Papelera</span>
+          </button>
+        </div>
         <div class="folderBar">
           <div id="views">
             <button data-view="all">Todas</button>
@@ -331,7 +348,19 @@
           <tbody id="recordRows"></tbody>
         </table>
         <div id="quickStart" hidden></div>
-        <p id="catalogNote"></p>
+        <p id="noResults" hidden role="status"></p>
+        <div id="storageFooter">
+          <p id="catalogNote" role="status"></p>
+          <input hidden type="file" id="projectFile" accept=".surco" /><button id="openProject">
+            Abrir .surco
+          </button>
+          <button
+            id="protectStorage"
+            title="Solicitar al navegador que conserve los datos del sitio"
+          >
+            Proteger almacenamiento
+          </button>
+        </div>
       </section>
       <main>
         <section class="topline">
@@ -512,6 +541,8 @@
     <script src="js/audio/separation.js"></script>
     <script src="js/sessions/storage.js"></script>
     <script src="js/audio/archive.js"></script>
+    <script src="js/sessions/portable.js"></script>
+    <script src="js/sessions/manage.js"></script>
     <script src="js/sessions/editor.js"></script>
     <script src="js/ui/ios.js"></script>
     <script src="js/audio/transitions.js"></script>

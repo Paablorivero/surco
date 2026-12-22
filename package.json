@@ -8,7 +8,7 @@
     "start": "node server/index.cjs --ia",
     "start:lan": "node server/index.cjs --red",
     "build": "node scripts/build-web.cjs",
-    "test": "node tests/security.test.cjs && node tests/transitions.test.cjs",
+    "test": "node tests/security.test.cjs && node tests/transitions.test.cjs && node tests/portable.test.cjs",
     "audit:vendor": "npm --prefix audit audit"
   }
 }
